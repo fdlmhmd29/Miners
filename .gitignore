@@ -1,0 +1,12 @@
+/examples/*
+!/examples/surface-water.md
+/private/
+/.tools/
+/.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+/desktop/**/bin/
+/desktop/**/obj/
+/desktop/**/TestResults/
+/desktop/.vs/

@@ -1,0 +1,52 @@
+# Working alongside Microsoft Word
+
+The [Fluent project workspace](design/mockups/fluent/project-workspace.png) sets the visual direction for all screens. Screen text, counts, dates and sample companies in the images are illustrative. The interface uses English. Document content, measurements and writing instructions retain their original language.
+
+![Miners in Windows with Documents selected, a main Word file and a list of supporting files](design/mockups/fluent/project-workspace.png)
+
+## The frequent path
+
+**Resume work.** Home opens with the last active project, pinned companies, recent projects and documents. A project restores its own selected document, search, position and unfinished review. Switching companies clears the visible selection before showing the next workspace.
+
+**Find a source.** Keep the company, project and applicable period visible. Put the main document and **Open in Word** above the supporting file list. For multiple main documents, give each one its own action. Show file type, location or provider, availability and modified time. Keep preview, collection and review actions near the selection.
+
+**Search.** Use Ctrl+K to find a project, file or command. Ctrl+F searches the current view. Show the search scope and the company and project of each result. Broaden a search deliberately. Opening a result from another project must leave the current collection intact.
+
+**Check and copy.** A user who knows the file can open it and copy text with Ctrl+C. Offer **Copy with source** beside it. Collecting or exporting is optional. A file added to a collection can be a bookmark while its contents await review.
+
+## Review and reporting
+
+| Step | Interaction | Guard against mistakes |
+| --- | --- | --- |
+| Review extraction | Select a row to highlight the source cells. Keep the sample header, printed class and notes within reach. | Display the original reading beside any correction. Mark rows as reviewed, unresolved or excluded in words. |
+| Maintain master data | Group fields by company, site or project. Show source, validity, revision history and where a value is used. | Show conflicting values together. Ask which fact applies to the intended scope. |
+| Organize evidence | Reorder rows, passages, notes and references in a collection. | Show the origin and review state. Identify historical and shared items explicitly. |
+| Prepare context | Open Context Builder from the collection. Edit the instructions, choose source details and review the exact Markdown. | Explain blocked items individually. Let the user resolve them or remove them from the selection. |
+| Check a report | Show both excerpts, units, context and locations. Offer **Open in Word**, **Mark intentional** and **Check again**. | Show which saved revision was checked. Recheck after saving. Never edit Word automatically. |
+
+For example, a facility area appears as 12 ha in the introduction and 10 ha in a later table. Show a possible conflict only when both describe the same site, property and period. A permitted area and a planted area may legitimately differ. Display page numbers only when verified for that Word layout. Otherwise use the heading, paragraph or table cell.
+
+## Windows layout and accessibility
+
+- Use the blue mountain mark, Segoe UI Variable with a system font fallback, Fluent controls, a restrained blue accent and a soft window background with a solid fallback. Use Microsoft Fluent UI System Icons for commands and recognizable Office and Fluent file and folder icons.
+- Follow the reference's navigation groups. Keep Home, Inbox and Companies global, project tools together, Library below them and Settings at the bottom. Indicate selection with a short accent bar, background and label.
+- On a single monitor, let Word and Miners share the screen. At roughly one third of the display, collapse navigation, keep the scope and primary action visible, and switch between source and extracted rows without losing the selection. On wider windows show both together.
+- Support compact and comfortable spacing, keyboard focus, accessible names, high contrast and display scaling. Keep status understandable without color. Preserve tab order when panes collapse.
+- Keep background progress quiet. For unavailable files, offer a way to locate the file or make it available locally. For interrupted jobs, preserve completed reviews and offer retry. For an empty project, offer to link a folder or add a file.
+
+## Earlier screen concepts
+
+These references preserve layout and interaction ideas. Use the Fluent reference above for styling and icons. There is no separate Settings mockup.
+
+| Concept | What to keep |
+| --- | --- |
+| [Home](design/mockups/concepts/01-home.png) | Resume work and switch companies quickly. |
+| [Project workspace](design/mockups/concepts/02-project-workspace.png) | Separate main and supporting documents. |
+| [Document Review](design/mockups/concepts/03-document-review.png) | Compare extracted data with the original. |
+| [Document Check](design/mockups/concepts/04-document-check.png) | Investigate differences in context. |
+| [Company Overview](design/mockups/concepts/05-company-overview.png) | Find projects and reusable company information. |
+| [Master Data](design/mockups/concepts/06-master-data.png) | Verify recurring facts and track their sources. |
+| [Collections](design/mockups/concepts/07-collections.png) | Gather related evidence for a section. |
+| [Context Builder](design/mockups/concepts/08-context-builder.png) | Control the content handed to an external AI. |
+| [Inbox](design/mockups/concepts/09-inbox.png) | Assign downloads, email, WhatsApp excerpts and screenshots. |
+| [Template Library](design/mockups/concepts/10-template-library.png) | Start a blank report, section or table from a reusable template. |

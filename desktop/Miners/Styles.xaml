@@ -1,0 +1,154 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Icons.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <SolidColorBrush x:Key="Ink" Color="#17202D"/>
+    <SolidColorBrush x:Key="Subtle" Color="#545F70"/>
+    <SolidColorBrush x:Key="Accent" Color="#0067C0"/>
+    <SolidColorBrush x:Key="Line" Color="#DCE1E9"/>
+    <SolidColorBrush x:Key="Surface" Color="#FAFBFD"/>
+    <SolidColorBrush x:Key="Card" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Hover" Color="#140A427F"/>
+    <SolidColorBrush x:Key="Selection" Color="#DFECFC"/>
+    <SolidColorBrush x:Key="OnAccent" Color="White"/>
+    <LinearGradientBrush x:Key="Backdrop" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E0ECFC" Offset="0"/>
+        <GradientStop Color="#EFF1FA" Offset="0.58"/>
+        <GradientStop Color="#E4E6FF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <Style x:Key="Icon" TargetType="Path">
+        <Setter Property="Fill" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Width" Value="18"/>
+        <Setter Property="Height" Value="18"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Action" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="MinHeight" Value="34"/>
+        <Setter Property="MinWidth" Value="34"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Base" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5">
+                        <Grid>
+                            <Border x:Name="Tint" CornerRadius="4"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tint" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Base" Property="Opacity" Value="0.72"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Base" Property="Opacity" Value="0.45"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Base" Property="BorderBrush" Value="{DynamicResource Ink}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Action}">
+        <Setter Property="Background" Value="{DynamicResource Accent}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+        <Setter Property="Padding" Value="15,8"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="SmallButton" TargetType="Button" BasedOn="{StaticResource Action}">
+        <Setter Property="Padding" Value="7"/>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+        <Setter Property="GroupName" Value="Navigation"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Margin" Value="0,1"/>
+        <Setter Property="MinHeight" Value="{DynamicResource NavHeight}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Base" Background="Transparent" CornerRadius="6" BorderBrush="Transparent" BorderThickness="1">
+                        <Grid>
+                            <Border x:Name="Stripe" Width="3" Height="20" CornerRadius="2" HorizontalAlignment="Left"/>
+                            <Path x:Name="Symbol" Style="{StaticResource Icon}" Data="{TemplateBinding Tag}" HorizontalAlignment="Left" Margin="14,0,0,0"/>
+                            <TextBlock Margin="46,0,4,0" Text="{TemplateBinding Content}" VerticalAlignment="Center" Visibility="{DynamicResource Labels}"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Base" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Stripe" Property="Background" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="Base" Property="Background" Value="{DynamicResource Selection}"/>
+                            <Setter TargetName="Symbol" Property="Fill" Value="{DynamicResource Accent}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource Subtle}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Base" Property="BorderBrush" Value="{DynamicResource Ink}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="GroupTitle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource Subtle}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Margin" Value="15,8,0,5"/>
+        <Setter Property="Visibility" Value="{DynamicResource Labels}"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="CardBox" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Card}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style x:Key="Row" TargetType="ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Row" BorderBrush="Transparent" BorderThickness="1" CornerRadius="5" Background="Transparent" Margin="3,1" MinHeight="{DynamicResource RowHeight}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Selection}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="FileRow" TargetType="ListBoxItem" BasedOn="{StaticResource Row}">
+        <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+    </Style>
+    <DataTemplate x:Key="FileIcon">
+        <Viewbox Width="34" Height="34">
+            <Grid Width="36" Height="38">
+                <Path Data="M7,1 H24 L34,11 V34 Q34,37 31,37 H7 Q5,37 5,35 V3 Q5,1 7,1Z" Stroke="{Binding Fill, ElementName=Tile}" StrokeThickness="1.1" Fill="White"/>
+                <Path Data="M24,1 V11 H34 Z M10,15 H29 V17 H10 Z M10,20 H29 V22 H10 Z M10,25 H29 V27 H10 Z" Fill="{Binding Fill, ElementName=Tile}" Opacity=".55"/>
+                <Rectangle x:Name="Tile" Fill="#E4292D" Width="29" Height="17" Margin="0,16,0,0" HorizontalAlignment="Left" RadiusX="2" RadiusY="2"/>
+                <TextBlock x:Name="Letter" Text="PDF" FontSize="10" FontWeight="Bold" Foreground="White" Width="29" TextAlignment="Center" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,16,0,0"/>
+            </Grid>
+        </Viewbox>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Format}" Value="XLSX">
+                <Setter TargetName="Tile" Property="Fill" Value="#107C41"/>
+                <Setter TargetName="Letter" Property="Text" Value="X"/>
+                <Setter TargetName="Letter" Property="FontSize" Value="13"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Format}" Value="DOCX">
+                <Setter TargetName="Tile" Property="Fill" Value="#1465C9"/>
+                <Setter TargetName="Letter" Property="Text" Value="W"/>
+                <Setter TargetName="Letter" Property="FontSize" Value="13"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

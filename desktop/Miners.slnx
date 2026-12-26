@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Miners/Miners.csproj" />
+  <Project Path="Miners.Tests/Miners.Tests.csproj" />
+</Solution>

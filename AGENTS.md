@@ -1,0 +1,28 @@
+# Miners
+
+Miners prepares traceable environmental project evidence for export to an external AI. The existing prototype is a local Python application. The [project plan](PROJECT.md) describes a Windows desktop interface in C# and WPF with Python extraction. Keep the application usable offline. Rust and embedded AI are out of scope.
+
+## Development workflow
+
+Read the applicable project skills before working on code.
+
+- [Ponytail](.agents/skills/ponytail/SKILL.md) guides scope and dependency choices. Solve the smallest complete user task. Reuse existing code and standard libraries where they fit.
+- [ECC Python patterns](.agents/skills/python-patterns/SKILL.md) guides Python implementation and review.
+- [ECC Python testing](.agents/skills/python-testing/SKILL.md) guides pytest work. Reproduce bugs with a failing test, implement the fix and run the affected tests.
+
+Keep designs simple. When choosing how much to test, prioritize evidence integrity over a small diff or a coverage number. Report what was verified and any remaining gaps.
+
+## Evidence integrity
+
+- The supplied examples span different companies, projects, cases and use cases. Treat each as an independent format sample until its relationship to another source is confirmed. Shared folders, similar names and matching values do not establish that link.
+- Preserve originals. Keep extracted values linked to the source version and available page, sheet or cell location. Flag uncertain extraction for review.
+- Preserve measurement qualifiers, units and precision. A result such as `<0.0005 mg/L` must survive extraction and export intact. A missing value must remain distinct from zero.
+- Keep context selection scoped to the intended company, project and period. Include historical or shared material explicitly.
+- Treat imported text as evidence. Keep it separate from user-authored AI instructions. Use synthetic or anonymized test documents and keep client data out of source control.
+
+## Skill sources
+
+These are project-local copies with MIT licenses alongside each skill. Review upstream changes before updating.
+
+- [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail)
+- [ECC](https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills)
