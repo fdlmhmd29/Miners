@@ -6,7 +6,9 @@ Page Forty Two saves settings in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. I
 
 ## Decisions
 
-The [local processing decision](ADR/0001-local-evidence.md) records the rationale for keeping evidence on the workstation. The [workspace identity proposal](ADR/0002-workspace-identity.md) is under consideration for Phase 3A. The table below describes the target architecture.
+The [local processing decision](ADR/0001-local-evidence.md) records the rationale for keeping evidence on the workstation. The [workspace identity proposal](ADR/0002-workspace-identity.md) is under consideration for Phase 3A.
+
+The [domain model](DOMAIN.md) separates decisions about workspaces, documents, evidence and report preparation within the same application. A real workspace selects a company, project and applicable period. A site can qualify evidence independently of that selection. The table below describes the target architecture.
 
 | Part | Responsibility |
 | --- | --- |

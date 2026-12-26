@@ -4,9 +4,11 @@ The [current Windows workspace](design/screenshots/workspace-1160.png) shows the
 
 ![Page Forty Two in Windows with Documents selected, a main Word file and a list of supporting files](design/screenshots/workspace-1160.png)
 
-## The frequent path
+## Planned workflow
 
 **Resume work.** Home opens with the last active project, pinned companies, recent projects and documents. A project restores its own selected document, search, position and unfinished review. Switching companies clears the visible selection before showing the next workspace.
+
+**Choose a semester.** Projects cover the whole company. Omit site and activity selectors from project setup. For Pelaksanaan RKL-RPL, display the project name separately from the selected year and semester. Change the heading and main report together. If the semester has no report, offer to create or link one. Keep previous reports available through their own periods.
 
 **Find a source.** Keep the company, project and applicable period visible. Put the main document and **Open in Word** above the supporting file list. For multiple main documents, give each one its own action. Show file type, location or provider, availability and modified time. Keep preview, collection and review actions near the selection.
 

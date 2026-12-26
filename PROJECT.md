@@ -10,7 +10,7 @@ Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after b
 
 1. Press Ctrl+K and type `peta`. Press Enter to select the matching file. Use Ctrl+F to filter the current list by name or source.
 2. Open a sample excerpt with **Preview**. Press Escape to return. Use **Add to collection** to bookmark a supporting document, then open **Collections**.
-3. Switch company or project through **Companies** or **Overview**, and pick a site or monitoring period where the sample offers one. Each project keeps its own filters, selection, site and period, and Page Forty Two restores them the next time it opens. The AMDAL project shows how several main documents are listed.
+3. Switch company or project through **Companies** or **Overview**. Each sample project remembers its filters and selection. Where offered, site and period controls save preferences only. They do not change the report or filter documents. AMDAL shows several main documents.
 4. Resize the window beside Word. The navigation collapses as space gets tighter. In Settings, try compact rows. Bookmarks and compact rows last for the session only.
 
 The file names and provider labels are fictional. No Word documents, local folders or cloud accounts are accessed. Unavailable features in the navigation are disabled.
@@ -28,6 +28,7 @@ dotnet test desktop\PageFortyTwo.slnx -c Release --no-build
 | Question | Read |
 | --- | --- |
 | What will I see while working beside Word? | [Fluent workspace and screen references](DESIGN.md) |
+| How do projects, semester reports and revisions fit together? | [Domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) |
 | What runs locally and how do the parts interact? | [Windows architecture](ARCHITECTURE.md) |
 | Which facts can be reused across projects? | [Data model and revision rules](DATABASE.md) |
 | How does a printed value become reviewed evidence? | [Extraction and export](EXTRACTION.md) and [measured results](BENCHMARK.md) |
@@ -39,13 +40,13 @@ dotnet test desktop\PageFortyTwo.slnx -c Release --no-build
 
 ## Working beside Word
 
-1. Resume the last company and project or switch to another. Select a site or activity when the company has several. Choose a reporting period when it applies.
-2. Open the main document in Word. Most projects have one. An AMDAL project may have separate KA, ANDAL and RKL-RPL documents.
+1. Resume the last company and project or switch to another. Each project covers the whole company. Choose a reporting period when it applies.
+2. Open the main document in Word. A project can start without a file. Most projects have one main document at a time. AMDAL may have separate KA, ANDAL and RKL-RPL documents.
 3. Open a known file directly or search the project's supporting documents. Check the source and copy a passage or value into Word. Save related evidence in a collection when several sources are needed.
 4. For AI-assisted writing, select reviewed items, add writing instructions, preview the complete file and save or copy it locally. Share it manually.
 5. After editing in Word, check the saved revision for inconsistent facts. Inspect both occurrences and decide what to change in Word.
 
-Projects such as RINTEK, PERTEK Emisi and RKL-RPL Rinci can reuse confirmed company information. Keep monitoring history for Pelaksanaan RKL-RPL by semester. Other projects can use periods as needed. Keep revised copies of a report distinct from reports for other periods.
+Projects such as RINTEK, PERTEK Emisi and RKL-RPL Rinci can reuse confirmed company information. Check whether the information applies to a specific location or activity. Keep Pelaksanaan RKL-RPL as one continuing project with a separate report for each semester. A correction stays with its original report.
 
 Page Forty Two does not generate narrative, predict results, judge AI authorship or send files to a model. The writing preferences belong in the consultant's instructions. The application protects the evidence behind the narrative.
 

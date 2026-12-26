@@ -8,7 +8,9 @@
 
 ## Proposal
 
-Give each company, project, site and period a stable local identifier in the planned [SQLite model](../DATABASE.md). Validate parent relationships before saving or restoring a selection. Keep the demonstration separate. If a saved identity cannot be resolved, ask for a valid selection before using evidence. Archive and restore records with their identities intact.
+Give each company, project and reporting period a stable local identifier in the planned [SQLite model](../DATABASE.md). A project belongs to one company and applies company-wide. For Pelaksanaan RKL-RPL, enforce uniqueness of year and semester within each project. See the [domain model](../DOMAIN.md).
+
+Validate parent relationships before saving or restoring a selection. Keep demonstration settings, including site choices, separate from real records. If a saved identity cannot be resolved, ask for a valid selection before using evidence. Archive and restore records with their identities intact.
 
 ## Alternatives and consequences
 

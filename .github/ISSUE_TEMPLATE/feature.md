@@ -11,4 +11,4 @@ Use a fictional scenario. Leave out all client information.
 
 ### How would you verify the improvement?
 
-Include any data that must stay separate, such as projects, sites or reporting periods.
+Include any data that must stay separate, such as projects, reporting periods or sampling points.

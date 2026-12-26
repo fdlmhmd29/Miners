@@ -50,7 +50,7 @@ dotnet run --project desktop/PageFortyTwo -c Release
 
 See [Contributing](CONTRIBUTING.md) for both test suites and how to report extraction errors safely. Use fictional inputs in public discussions. Never upload client reports, messages or workspace files.
 
-The [project guide](PROJECT.md) covers the workflow. The [example Markdown export](examples/surface-water.md) illustrates a future reviewed output using a separate fictional case.
+The [project guide](PROJECT.md) covers the workflow. The [domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) explain how projects, reports and evidence fit together. The [example Markdown export](examples/surface-water.md) illustrates a future reviewed output using a separate fictional case.
 
 See [what changed](CHANGELOG.md), [how features are developed](SDLC.md) and [how to report a vulnerability privately](SECURITY.md).
 

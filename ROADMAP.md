@@ -37,9 +37,9 @@ Checked on 26 December 2026 in the project workspace. This snapshot records what
 | 0 | Consolidate scope, design references, architecture, data, extraction and environment findings. | Check local links, compare all 11 PNGs with their originals and run the existing tests. |
 | 1 | Build the [Fluent WPF shell](DESIGN.md) with synthetic data and a Documents view. | Launch offline, navigate by keyboard, resize beside Word, check display scaling and measure startup. |
 | 2 | Switch sample workspaces and persist preferences. | Switch projects and restart. Restore each selection separately, including a project with multiple main documents. |
-| 3A | Create, rename, archive and restore companies and projects in local SQLite, with optional sites and periods. | Verify separation from samples, repeated names, restart, failed saves and recovery using UAT-03 and UAT-04. |
+| 3A | Create, rename, archive and restore companies and company-wide projects in local SQLite. Keep reporting periods within their project. | Verify semester selection, separation from samples, repeated names, restart, failed saves and recovery using UAT-03 and UAT-04. |
 | 3B | Link existing local and synced folders. | Keep originals in place and identify missing or online-only files without silent downloads. |
-| 3C | Assign document roles and explicit project links. | Reuse one source deliberately while keeping other companies and historical periods separate. |
+| 3C | Assign document roles and explicit project links. Link each Pelaksanaan RKL-RPL report and its revisions to its semester. | Check empty semesters, corrections and multiple AMDAL documents with UAT-09. Verify deliberate reuse while keeping companies and periods separate. |
 | 3D | Preview files and open originals. | Open a known report in Word and check that previewing a file leaves it unchanged. |
 | 3E | Add scoped filename and content search. | Find a synthetic passage in scope and exclude the same passage in an unrelated project. |
 | 4 | Connect the Python reader on demand. | Verify version and page identity, cancel a job and recover from a worker crash or stale response without partial data. |

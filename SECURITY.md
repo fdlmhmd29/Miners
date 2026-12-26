@@ -23,7 +23,7 @@ These are design requirements for upcoming work. Each check uses fictional data.
 
 | Risk | Control to implement and verify | Check |
 | --- | --- | --- |
-| Two companies have similarly named records | Validate the owning company, project, site and period when restoring, searching, collecting and exporting. Reject unresolved links. | WS-03, UAT-03 and UAT-06 |
+| Two companies have similarly named records | Validate company, project and applicable period when restoring, searching, collecting and exporting. Check location and activity restrictions on individual evidence. Reject unresolved links. | WS-03, UAT-03 and UAT-06 |
 | A write or upgrade fails | Keep the last good data, show the failure, protect backups and restore to a separate location before switching. | REL-01 and UAT-04 |
 | A source changes or is unavailable | Preserve originals, check the revision before reuse and require deliberate retrieval of cloud-only files. | SRC-01, UAT-05 and UAT-06 |
 | A table is ambiguous or a document contains instructions | Preserve uncertainty and the original reading. Treat imported text as data. Do not execute document content or promote it into writing instructions. | REV-01, OUT-01 and UAT-06 |
