@@ -32,6 +32,9 @@ dotnet test desktop\PageFortyTwo.slnx -c Release --no-build
 | Which facts can be reused across projects? | [Data model and revision rules](DATABASE.md) |
 | How does a printed value become reviewed evidence? | [Extraction and export](EXTRACTION.md) and [measured results](BENCHMARK.md) |
 | What happens next and what is installed? | [Roadmap and environment check](ROADMAP.md) |
+| How do we decide when work is ready? | [Development lifecycle](SDLC.md), [requirements](REQUIREMENTS.md) and [test plan](TESTING.md) |
+| What needs protection and how can I report a problem? | [Security and privacy](SECURITY.md) |
+| What shipped and why were design choices made? | [Changelog](CHANGELOG.md) and [architecture decisions](ARCHITECTURE.md#decisions) |
 | What rules apply during development? | [Project instructions](AGENTS.md) |
 
 ## Working beside Word

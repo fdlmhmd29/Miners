@@ -4,6 +4,8 @@ Page Forty Two prepares traceable environmental project evidence for export to a
 
 ## Development workflow
 
+Use the [development lifecycle](SDLC.md) for each increment. Connect affected [requirements](REQUIREMENTS.md) to the [test plan](TESTING.md) and report pending consultant checks separately. Follow [security and privacy guidance](SECURITY.md) for sensitive changes.
+
 Read the applicable project skills before working on code.
 
 - [Ponytail](.agents/skills/ponytail/SKILL.md) guides scope and dependency choices. Solve the smallest complete user task. Reuse existing code and standard libraries where they fit.

@@ -6,6 +6,8 @@ You can help by testing the sample workspace at different display widths, report
 
 ## Keep client records private
 
+Use [private vulnerability reporting](SECURITY.md) for potential data exposure or other security issues.
+
 Use invented examples in issues, pull requests, screenshots and tests. Leave out real company names, locations, certificates, messages, file paths and workspace settings. Check the contents of your staged changes before committing. Keep originals outside the repository.
 
 For a reading error, include the expected and observed text, column headings, one-based page and a minimal fictional example. Mention any qualifier, missing value, footnote or unit that affects the meaning. Two sources with the same value can belong to different projects. Never infer a relationship from a filename or matching value alone.
@@ -30,6 +32,8 @@ py -3.12 -m venv .venv
 On Linux, use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for the Windows interpreter path.
 
 ## Propose a change
+
+Follow the [development lifecycle](SDLC.md) in proportion to the change. For a feature, link the relevant [requirement](REQUIREMENTS.md) and [acceptance scenario](TESTING.md). Update the [changelog](CHANGELOG.md) for user-visible changes.
 
 1. Create a branch for one change. For a bug, start with a test that reproduces the failure.
 2. Keep extraction and review distinct. Preserve source references, exact units, qualifiers, precision, missing fields and review status.

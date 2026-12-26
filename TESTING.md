@@ -1,0 +1,54 @@
+# Test and acceptance plan
+
+Use the [setup and test commands](CONTRIBUTING.md#run-the-checks) from the repository root. [GitHub Actions](.github/workflows/checks.yml) runs pytest on Linux and xUnit plus a publish check on Windows. Use fictional records, disposable local folders and copies of test workspaces. Never point a recovery experiment at a working client folder.
+
+## Automated checks
+
+These groups map [requirements](REQUIREMENTS.md) to actual test names. Run the affected suite for each change. For a defect, show a failing case before fixing it.
+
+| Group | Tests | What they check |
+| --- | --- | --- |
+| D1 | [WindowTests](desktop/PageFortyTwo.Tests/WindowTests.cs) · `StartupUriCanConstructTheWindow`, `WorkspaceResizesAndKeepsSelection` | Startup constructor, four widths, search, navigation, multiple main documents and restoration in a second window. |
+| D2 | [WorkspaceTests](desktop/PageFortyTwo.Tests/WorkspaceTests.cs) · `FilteringKeepsOnlyAVisibleSelection`, `BookmarksAreSessionOnlyAndRemovingTheLastClearsSelection`, `RestoresSelectionFiltersSiteAndPeriod` | Sample selection, filters, bookmark lifetime and saved context. A restored period label alone cannot establish file eligibility. |
+| D3 | [WorkspaceStoreTests](desktop/PageFortyTwo.Tests/WorkspaceStoreTests.cs) · `FirstLaunchReadsOldWorkspaceAndSavesOnlyToNewFile`, `StoreRoundTripsAndToleratesAMissingOrCorruptFile` | JSON settings, previous app path and invalid input fallback. Database restoration is a separate test. |
+| P1 | [Reader tests](tests/test_water.py) · `test_public_demo_matches_the_printed_sample`, `test_missing_is_not_zero` | Page, digest, sample, date, qualifier, printed unit, blank and zero. |
+| P2 | [Reader tests](tests/test_water.py) · `test_separate_limits_from_measurements`, `test_raised_text_stays_in_reading_order`, `test_unsupported_layout_or_ambiguous_row` | Limits, notes, text order, unexpected sample type, grid and numbering. |
+| P3 | [Reader tests](tests/test_water.py) · `test_wrong_header_or_scanned_page`, `test_invalid_page_number`, `test_cli_keeps_existing_review` | Header, missing text, page range and protection of an existing draft. |
+
+### Preview 2 baseline
+
+On 2026-12-27 in Jakarta, the Windows checkout of [Preview 2](https://github.com/fdlmhmd29/PageFortyTwo/tree/v0.1.0-preview.2) passed 7 xUnit and 8 pytest checks. A separate run of the reader on the fictional PDF preserved the less-than result, zero, blank and temperature unit. The digest in the draft matched the unchanged input. The [hosted run](https://github.com/fdlmhmd29/PageFortyTwo/actions/runs/52005928203) covered the Windows desktop and Linux reader. These results cover the sample workflows only.
+
+## Consultant acceptance
+
+A consultant performs user acceptance testing (UAT) using the same build that will be evaluated. Use a fresh test profile or a disposable copy. Each scenario below is pending until someone records the result. Mark unimplemented steps as blocked. A successful automated run does not count as a consultant pass.
+
+| Scenario | Exercise | Expected result |
+| --- | --- | --- |
+| UAT-01 · Preview | After setup, disconnect from the network. Put the app beside a blank Word file. Use Ctrl+K to find `peta`, preview it, press Esc, resize and switch to AMDAL. Switch back and restart. Repeat at 100% and 150% scaling and in high contrast. | Selection and filters return to their own project. AMDAL has three main documents. Keyboard focus stays visible and actions remain reachable. |
+| UAT-02 · Reader | Open the [fictional PDF](examples/river-water-demo.pdf). Independently write down its three rows. Run the [reader walkthrough](README.md#try-the-lab-reader) offline after setup. Repeat with the same output path. | Draft is unverified and identifies DEMO-01 on page 1. Compare the digest with `Get-FileHash examples/river-water-demo.pdf`. Verify `<0,0005 mg/L`, TSS `0 mg/L`, blank temperature and `°C`. The second attempt leaves the first draft intact. |
+| UAT-03 · Phase 3A | Create two fictional companies with identically named RKL-RPL projects. Give one two sites and two periods. Leave the other without either. Set different filters, rename one project, archive and restore it, switch company and restart. Try restoring a removed site or period. | Each identity retains its own relationships and state. Archived records leave active results and return on restoration. An unavailable site or period requires reselection before use. No records from another company or the demo appear in scope. |
+| UAT-04 · Phase 3A | On a disposable workspace record counts and IDs, take a backup, simulate an unwritable destination, then interrupt an upgrade. Reopen and restore to a separate location. | A failed save is visible. No partial upgrade is used. Compare restored IDs, counts, site and period links, and archived status with the baseline. Originals and the known-good backup remain untouched. |
+| UAT-05 · Phases 3B–3E | Link a test folder. Find a local file by content, preview and open it. Repeat with a missing file, a cloud-only placeholder and a same-name file outside scope. | Open the right revision without changing it. Report unavailable files without downloading them. Exclude the wrong scope. |
+| UAT-06 · Phases 4–7 | Use a synthetic table with two sampling points, a split limit, an ambiguous row and instruction-like source text. Correct one reading, exclude another and replace the source. Try unrelated, historical and shared items. | Block ambiguous mappings and stale reviews. Retain raw readings and correction history. Only eligible selections appear, with explicit historical or shared choices. Check every value and location against the original. Imported instructions stay in evidence. Saved Markdown matches the preview. |
+| UAT-07 · Phase 8 | Change the same site's facility area on the first page and leave an older figure in a later table. Include a different site's area. Correct the mismatch in Word and recheck. | Show both matching-context locations, leave unrelated values alone and clear the finding after the correction. No automatic edits. |
+| UAT-08 · Phase 9 | Create a document from a blank template, with an unrelated message unassigned in Inbox. | The new file contains neither the other company's data nor the unassigned message. The template is unchanged. |
+
+### Record one result per scenario
+
+Copy this table into an issue or release note. Keep private findings in the [security channel](SECURITY.md). Include only synthetic observations in public records.
+
+| Build and environment | Scenario and requirement | Reviewer and date | Observed result | Pass, fail or blocked | Follow-up and retest |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+## Performance
+
+Use the [provisional targets](ROADMAP.md#performance-targets-to-validate). Record hardware, OS, display scale, dataset size, power mode and cache state. Time launch until the first usable action, then repeat launches and report individual cold and warm results separately. For searches and project switches, time until usable results appear. Measure idle CPU and memory after background tasks settle. Include any worker. Report conditions and misses alongside the numbers.
+
+## Release checks
+
+1. Match the release commit to a successful [Checks run](https://github.com/fdlmhmd29/PageFortyTwo/actions/workflows/checks.yml). Verify the build version, changelog, license, third-party notices and source link.
+2. Follow the [publish instructions](CONTRIBUTING.md#run-the-checks). Inspect the packaged files for client material. Extract into a clean folder, launch the executable, check Settings and preview a fictional document. Record the runtime and whether a clean machine was tested.
+3. Link the applicable UAT results and flag anything unverified. Apply the [completion criteria](SDLC.md#what-counts-as-done). A sample-only preview must describe its limits.
+4. Publish the ZIP, SHA-256 checksum and corresponding source at the same tag. Download again, compare the hash and check the source archive. Record failures and verify any correction.

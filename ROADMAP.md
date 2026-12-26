@@ -1,6 +1,8 @@
 # Page Forty Two roadmap
 
-Phases 1 and 2 are complete: the [Windows shell](PROJECT.md) runs with synthetic documents and restores each project's place between launches. The next milestone is linking local folders, browsing and search (Phase 3). The first end-to-end goal is the surface-water report section through Phase 7.
+Phases 1 and 2 delivered a [Windows preview](PROJECT.md) with synthetic documents and saved preferences. Consultant acceptance remains pending. The next milestone is Phase 3A, creating workspaces that can survive renames and restarts. The first end-to-end goal is the surface-water report section through Phase 7.
+
+Follow the [development lifecycle](SDLC.md) for each milestone. The [requirements register](REQUIREMENTS.md) maps outcomes to [tests and acceptance scenarios](TESTING.md). See the [changelog](CHANGELOG.md) for shipped features.
 
 ## Phase 1 verification
 
@@ -10,7 +12,9 @@ Three minimized launches on the development machine took 4.13 s, 1.11 s and 1.11
 
 ## Phase 2 verification
 
-The workspace-local SDK rebuilt the Release solution and all five tests passed. Window tests drive a live shell: switching projects and companies swaps the document set, the AMDAL project lists its three main documents, and a second window opened on the same store restores the active company, project, site, period, filters and selection for each project separately. Store tests confirm the round trip through `%LOCALAPPDATA%\PageFortyTwo\workspace.json`, written atomically via a temporary file, and that a missing or corrupt file yields a fresh workspace instead of an error. Bookmarks and compact-row density stay session-only by design until collections and preferences gain their own persistence phases. A hands-on close and reopen on a physical machine, and save behavior while another process holds the file, remain unverified.
+Window tests switch between sample companies and projects, verify three AMDAL main documents and reopen a second window against a temporary settings file. Store tests cover saved preferences, reading the older workspace path and fallback when the file is missing or corrupt. The app writes settings through a temporary file. Bookmarks and compact rows last for one session.
+
+The preview saves site and period choices without filtering evidence by them. A hands-on restart, locked-file behavior and real record isolation remain unverified. See the [Preview 2 checks](https://github.com/fdlmhmd29/PageFortyTwo/actions/runs/52005928203).
 
 ## Phase 0 environment before installing the local SDK
 
@@ -32,8 +36,12 @@ Checked on 26 December 2026 in the project workspace. This snapshot records what
 | --- | --- | --- |
 | 0 | Consolidate scope, design references, architecture, data, extraction and environment findings. | Check local links, compare all 11 PNGs with their originals and run the existing tests. |
 | 1 | Build the [Fluent WPF shell](DESIGN.md) with synthetic data and a Documents view. | Launch offline, navigate by keyboard, resize beside Word, check display scaling and measure startup. |
-| 2 | Add company, project, optional site, period and workspace persistence. | Switch projects and restart. Restore each selection separately, including a project with multiple main documents. |
-| 3 | Link folders, browse, search, preview and open files. | Open a known Word file, find another file by content and handle a missing or online-only file without silently downloading it. |
+| 2 | Switch sample workspaces and persist preferences. | Switch projects and restart. Restore each selection separately, including a project with multiple main documents. |
+| 3A | Create, rename, archive and restore companies and projects in local SQLite, with optional sites and periods. | Verify separation from samples, repeated names, restart, failed saves and recovery using UAT-03 and UAT-04. |
+| 3B | Link existing local and synced folders. | Keep originals in place and identify missing or online-only files without silent downloads. |
+| 3C | Assign document roles and explicit project links. | Reuse one source deliberately while keeping other companies and historical periods separate. |
+| 3D | Preview files and open originals. | Open a known report in Word and check that previewing a file leaves it unchanged. |
+| 3E | Add scoped filename and content search. | Find a synthetic passage in scope and exclude the same passage in an unrelated project. |
 | 4 | Connect the Python reader on demand. | Verify version and page identity, cancel a job and recover from a worker crash or stale response without partial data. |
 | 5 | Review extraction against the source. | Reconcile an independently transcribed synthetic table, record corrections and block ambiguous mappings. |
 | 6 | Add master facts, usage history and explicit project links. | Reuse a verified fact within a company. A revision triggers recheck. Unrelated matching values stay separate. |

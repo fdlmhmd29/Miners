@@ -1,0 +1,20 @@
+# Changelog
+
+Dates use the GitHub publication time in UTC. Both published builds are Windows previews with fictional workspaces. The Python reader runs separately.
+
+## Unreleased
+
+- Documented the [development lifecycle](SDLC.md), linked [requirements](REQUIREMENTS.md) to automated and consultant checks, and defined the scope of Phase 3A.
+- Added [private vulnerability reporting instructions](SECURITY.md) and a process for recording architecture decisions.
+
+## [0.1.0-preview.2](https://github.com/fdlmhmd29/PageFortyTwo/releases/tag/v0.1.0-preview.2) · 2026-12-26
+
+- Released the original project code under [AGPL-3.0-only](LICENSE). Added the license notice in Settings, package metadata and source and license information in the Windows download.
+- Included separate MIT notices for Fluent icons and the .NET app host. [Changes since Preview 1](https://github.com/fdlmhmd29/PageFortyTwo/compare/v0.1.0-preview.1...v0.1.0-preview.2).
+
+## [0.1.0-preview.1](https://github.com/fdlmhmd29/PageFortyTwo/releases/tag/v0.1.0-preview.1) · 2026-12-26
+
+- Published the first Windows preview with sample company and project switching, multiple main documents, filtering, previews and session bookmarks.
+- Saved workspace preferences locally and supported reading earlier Miners preferences.
+- Provided a separate digital river-water reader, [fictional example](examples/river-water-demo.pdf), [benchmark](BENCHMARK.md) and automated Windows and Linux checks.
+- This release preceded the project-wide license. Use Preview 2 or later for the licensed source.

@@ -3,7 +3,7 @@ name: Report a problem
 about: Report an issue in the Windows workspace or the Python reader
 ---
 
-Use invented data only. Do not attach client reports, messages, local paths or workspace settings.
+For potential data exposure or vulnerabilities, [report privately](https://github.com/fdlmhmd29/PageFortyTwo/security/advisories/new). Use invented data only. Do not attach client reports, messages, local paths or workspace settings.
 
 ### Version and environment
 

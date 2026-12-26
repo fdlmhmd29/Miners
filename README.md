@@ -52,6 +52,8 @@ See [Contributing](CONTRIBUTING.md) for both test suites and how to report extra
 
 The [project guide](PROJECT.md) covers the workflow. The [example Markdown export](examples/surface-water.md) illustrates a future reviewed output using a separate fictional case.
 
+See [what changed](CHANGELOG.md), [how features are developed](SDLC.md) and [how to report a vulnerability privately](SECURITY.md).
+
 ## License
 
 Copyright © 2026 Page Forty Two contributors.
