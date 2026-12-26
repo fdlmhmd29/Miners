@@ -1,16 +1,16 @@
-# Miners
+# Page Forty Two
 
-Miners helps an environmental consultant working in Microsoft Word find supporting evidence, check figures against originals and prepare a Markdown file for an external AI. The consultant decides what leaves the computer. Core work stays offline.
+Page Forty Two helps an environmental consultant working in Microsoft Word find supporting evidence, check figures against originals and prepare a Markdown file for an external AI. The consultant decides what leaves the computer. Core work stays offline.
 
 **Current state**. The Windows desktop shell runs with fictional data and remembers the workspace place between launches. The separate Python command-line prototype previews one kind of digital river-water table. Real documents, Word integration, extraction and export are still outside the desktop shell.
 
 ## Try the Windows shell
 
-Open `desktop\Miners\bin\Release\net10.0-windows\Miners.exe` after building. See the actual [wide](design/screenshots/workspace-1160.png) and [narrow](design/screenshots/workspace-440.png) layouts.
+Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after building. See the actual [wide](design/screenshots/workspace-1160.png) and [narrow](design/screenshots/workspace-440.png) layouts.
 
 1. Press Ctrl+K and type `peta`. Press Enter to select the matching file. Use Ctrl+F to filter the current list by name or source.
 2. Open a sample excerpt with **Preview**. Press Escape to return. Use **Add to collection** to bookmark a supporting document, then open **Collections**.
-3. Switch company or project through **Companies** or **Overview**, and pick a site or monitoring period where the sample offers one. Each project keeps its own filters, selection, site and period, and Miners restores them the next time it opens. The AMDAL project shows how several main documents are listed.
+3. Switch company or project through **Companies** or **Overview**, and pick a site or monitoring period where the sample offers one. Each project keeps its own filters, selection, site and period, and Page Forty Two restores them the next time it opens. The AMDAL project shows how several main documents are listed.
 4. Resize the window beside Word. The navigation collapses as space gets tighter. In Settings, try compact rows. Bookmarks and compact rows last for the session only.
 
 The file names and provider labels are fictional. No Word documents, local folders or cloud accounts are accessed. Unavailable features in the navigation are disabled.
@@ -18,9 +18,9 @@ The file names and provider labels are fictional. No Word documents, local folde
 The SDK in this workspace is installed under `.tools`. From the project directory in PowerShell, run the following commands to rebuild and test. On another machine with the .NET 10 SDK on PATH, substitute `dotnet` for the local executable. An initial test restore needs access to NuGet.
 
 ```powershell
-.\.tools\dotnet\dotnet.exe build desktop\Miners.slnx -c Release
-.\.tools\dotnet\dotnet.exe test desktop\Miners.slnx -c Release --no-build
-.\desktop\Miners\bin\Release\net10.0-windows\Miners.exe
+.\.tools\dotnet\dotnet.exe build desktop\PageFortyTwo.slnx -c Release
+.\.tools\dotnet\dotnet.exe test desktop\PageFortyTwo.slnx -c Release --no-build
+.\desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe
 ```
 
 ## Project guide
@@ -44,7 +44,7 @@ The SDK in this workspace is installed under `.tools`. From the project director
 
 Projects such as RINTEK, PERTEK Emisi and RKL-RPL Rinci can reuse confirmed company information. Keep monitoring history for Pelaksanaan RKL-RPL by semester. Other projects can use periods as needed. Keep revised copies of a report distinct from reports for other periods.
 
-Miners does not generate narrative, predict results, judge AI authorship or send files to a model. The writing preferences belong in the consultant's instructions. The application protects the evidence behind the narrative.
+Page Forty Two does not generate narrative, predict results, judge AI authorship or send files to a model. The writing preferences belong in the consultant's instructions. The application protects the evidence behind the narrative.
 
 ## Scope of the supplied examples
 

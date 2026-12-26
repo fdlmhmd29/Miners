@@ -1,4 +1,4 @@
-namespace Miners;
+namespace PageFortyTwo;
 
 public sealed record ProjectData(
     string Name,

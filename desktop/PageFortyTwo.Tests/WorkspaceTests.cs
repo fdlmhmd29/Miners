@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Miners.Tests;
+namespace PageFortyTwo.Tests;
 
 public class WorkspaceTests
 {

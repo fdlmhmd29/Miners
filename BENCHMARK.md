@@ -8,7 +8,7 @@ A complete match requires the result, printed limit and unit in the right column
 
 | Example | Reader | Results | Limits | Units | All three |
 | --- | --- | ---: | ---: | ---: | ---: |
-| A, digital | Miners | 38/38 | 38/38 | 35/38 | 35/38 |
+| A, digital | Page Forty Two | 38/38 | 38/38 | 35/38 | 35/38 |
 | A, digital | Paddle cell detection | 38/38 | 35/38 | 35/38 | 32/38 |
 | A, digital | Paddle SLANet_plus | 38/38 | 36/38 | 34/38 | 32/38 |
 | B, scan with noisy text layer | Paddle cell detection | Unscorable | Unscorable | Unscorable | Rejected |

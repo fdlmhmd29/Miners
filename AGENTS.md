@@ -1,6 +1,6 @@
-# Miners
+# Page Forty Two
 
-Miners prepares traceable environmental project evidence for export to an external AI. The existing prototype is a local Python application. The [project plan](PROJECT.md) describes a Windows desktop interface in C# and WPF with Python extraction. Keep the application usable offline. Rust and embedded AI are out of scope.
+Page Forty Two prepares traceable environmental project evidence for export to an external AI. The existing prototype is a local Python application. The [project plan](PROJECT.md) describes a Windows desktop interface in C# and WPF with Python extraction. Keep the application usable offline. Rust and embedded AI are out of scope.
 
 ## Development workflow
 

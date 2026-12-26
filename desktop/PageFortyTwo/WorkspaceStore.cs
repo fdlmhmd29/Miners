@@ -1,7 +1,7 @@
 using System.IO;
 using System.Text.Json;
 
-namespace Miners;
+namespace PageFortyTwo;
 
 public sealed class ProjectState
 {
@@ -21,18 +21,27 @@ public sealed class WorkspaceState
 
 public sealed class WorkspaceStore
 {
-    public static string DefaultPath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Miners", "workspace.json");
+    static readonly string LocalData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+    public static string DefaultPath => Path.Combine(LocalData, "PageFortyTwo", "workspace.json");
 
     readonly string file;
+    readonly string? previousFile;
 
-    public WorkspaceStore(string? path = null) => file = path ?? DefaultPath;
+    public WorkspaceStore() : this(DefaultPath, Path.Combine(LocalData, "Miners", "workspace.json")) { }
+
+    public WorkspaceStore(string path, string? previousPath = null)
+    {
+        file = path;
+        previousFile = previousPath;
+    }
 
     public WorkspaceState Load()
     {
         try
         {
-            return JsonSerializer.Deserialize<WorkspaceState>(File.ReadAllText(file)) ?? new WorkspaceState();
+            // Read the previous workspace on first launch. All saves use the new path.
+            var source = previousFile != null && !File.Exists(file) ? previousFile : file;
+            return JsonSerializer.Deserialize<WorkspaceState>(File.ReadAllText(source)) ?? new WorkspaceState();
         }
         catch (Exception error) when (error is IOException or JsonException or UnauthorizedAccessException)
         {

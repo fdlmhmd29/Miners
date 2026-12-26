@@ -1,4 +1,4 @@
-# Miners roadmap
+# Page Forty Two roadmap
 
 Phases 1 and 2 are complete: the [Windows shell](PROJECT.md) runs with synthetic documents and restores each project's place between launches. The next milestone is linking local folders, browsing and search (Phase 3). The first end-to-end goal is the surface-water report section through Phase 7.
 
@@ -10,7 +10,7 @@ Three minimized launches on the development machine took 4.13 s, 1.11 s and 1.11
 
 ## Phase 2 verification
 
-The workspace-local SDK rebuilt the Release solution and all five tests passed. Window tests drive a live shell: switching projects and companies swaps the document set, the AMDAL project lists its three main documents, and a second window opened on the same store restores the active company, project, site, period, filters and selection for each project separately. Store tests confirm the round trip through `%LOCALAPPDATA%\Miners\workspace.json`, written atomically via a temporary file, and that a missing or corrupt file yields a fresh workspace instead of an error. Bookmarks and compact-row density stay session-only by design until collections and preferences gain their own persistence phases. A hands-on close and reopen on a physical machine, and save behavior while another process holds the file, remain unverified.
+The workspace-local SDK rebuilt the Release solution and all five tests passed. Window tests drive a live shell: switching projects and companies swaps the document set, the AMDAL project lists its three main documents, and a second window opened on the same store restores the active company, project, site, period, filters and selection for each project separately. Store tests confirm the round trip through `%LOCALAPPDATA%\PageFortyTwo\workspace.json`, written atomically via a temporary file, and that a missing or corrupt file yields a fresh workspace instead of an error. Bookmarks and compact-row density stay session-only by design until collections and preferences gain their own persistence phases. A hands-on close and reopen on a physical machine, and save behavior while another process holds the file, remain unverified.
 
 ## Phase 0 environment before installing the local SDK
 
@@ -18,7 +18,7 @@ Checked on 26 December 2026 in the project workspace. This snapshot records what
 
 | Area | Observed | Implication |
 | --- | --- | --- |
-| Windows | Windows 11 Home Single Language, 64-bit, build 26300 | Test the layout on this system with Word beside Miners. |
+| Windows | Windows 11 Home Single Language, 64-bit, build 26300 | Test the layout on this system with Word beside Page Forty Two. |
 | .NET | Core and Windows Desktop runtimes 10.0.16. `dotnet --list-sdks` returned no entries. | The first WPF build needs the .NET 10 SDK. The desktop runtime alone cannot compile it. |
 | Build tools | MSBuild was absent from PATH. The Visual Studio discovery tool was absent from its standard location. | Visual Studio workload availability is unconfirmed. Start by verifying the SDK and WPF build from the command line. |
 | Word | Registered application and executable found | Opening a document and navigating through automation remain untested. |

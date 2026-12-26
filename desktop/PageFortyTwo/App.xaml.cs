@@ -1,5 +1,5 @@
 using System.Windows;
 
-namespace Miners;
+namespace PageFortyTwo;
 
 public partial class App : Application { }

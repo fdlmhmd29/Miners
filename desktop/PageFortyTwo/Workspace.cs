@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace Miners;
+namespace PageFortyTwo;
 
 public sealed record Document(string Name, string Source, string Modified, string Location, string Text)
 {

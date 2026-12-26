@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace Miners;
+namespace PageFortyTwo;
 
 public partial class MainWindow : Window
 {
@@ -27,9 +27,11 @@ public partial class MainWindow : Window
     bool syncing;
     RadioButton[] Pages => [Home, Companies, Overview, Documents, Collections, Settings];
 
-    public MainWindow(WorkspaceStore? store = null)
+    public MainWindow() : this(new WorkspaceStore()) { }
+
+    public MainWindow(WorkspaceStore store)
     {
-        this.store = store ?? new WorkspaceStore();
+        this.store = store;
         InitializeComponent();
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
@@ -374,7 +376,8 @@ public partial class MainWindow : Window
         Resources["Narrow"] = Show(!wide);
         Resources["SourceSize"] = new GridLength(wide ? 165 : 0);
         Resources["DateSize"] = new GridLength(wide ? 110 : 0);
-        SearchArea.Margin = new Thickness(wide ? 190 : 49, 0, 143, 0);
+        SearchArea.Margin = new Thickness(wide ? 220 : 49, 0, 143, 0);
+        Hint.Text = width < 425 ? "Search" : AutomationProperties.GetName(Search);
         Shortcut.Visibility = Show(width > 600);
         Body.Margin = wide ? new Thickness(32, 20, 32, 24) : new Thickness(14, 12, 14, 18);
         TitleText.FontSize = wide ? 32 : 23;

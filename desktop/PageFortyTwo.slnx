@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PageFortyTwo/PageFortyTwo.csproj" />
+  <Project Path="PageFortyTwo.Tests/PageFortyTwo.Tests.csproj" />
+</Solution>

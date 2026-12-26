@@ -1,8 +1,8 @@
 # Working alongside Microsoft Word
 
-The [Fluent project workspace](design/mockups/fluent/project-workspace.png) sets the visual direction for all screens. Screen text, counts, dates and sample companies in the images are illustrative. The interface uses English. Document content, measurements and writing instructions retain their original language.
+The [current Windows workspace](design/screenshots/workspace-1160.png) shows the Page Forty Two identity. The [original Fluent mockup](design/mockups/fluent/project-workspace.png) and earlier concepts retain the original Miners name as design history. Screen text, counts, dates and sample companies in the images are illustrative. The interface uses English. Document content, measurements and writing instructions retain their original language.
 
-![Miners in Windows with Documents selected, a main Word file and a list of supporting files](design/mockups/fluent/project-workspace.png)
+![Page Forty Two in Windows with Documents selected, a main Word file and a list of supporting files](design/screenshots/workspace-1160.png)
 
 ## The frequent path
 
@@ -28,9 +28,9 @@ For example, a facility area appears as 12 ha in the introduction and 10 ha in a
 
 ## Windows layout and accessibility
 
-- Use the blue mountain mark, Segoe UI Variable with a system font fallback, Fluent controls, a restrained blue accent and a soft window background with a solid fallback. Use Microsoft Fluent UI System Icons for commands and recognizable Office and Fluent file and folder icons.
+- Use the blue folded page with a white 42, Segoe UI Variable with a system font fallback, Fluent controls, a restrained blue accent and a soft window background with a solid fallback. Use Microsoft Fluent UI System Icons for commands and recognizable Office and Fluent file and folder icons.
 - Follow the reference's navigation groups. Keep Home, Inbox and Companies global, project tools together, Library below them and Settings at the bottom. Indicate selection with a short accent bar, background and label.
-- On a single monitor, let Word and Miners share the screen. At roughly one third of the display, collapse navigation, keep the scope and primary action visible, and switch between source and extracted rows without losing the selection. On wider windows show both together.
+- On a single monitor, let Word and Page Forty Two share the screen. At roughly one third of the display, collapse navigation, keep the scope and primary action visible, and switch between source and extracted rows without losing the selection. On wider windows show both together.
 - Support compact and comfortable spacing, keyboard focus, accessible names, high contrast and display scaling. Keep status understandable without color. Preserve tab order when panes collapse.
 - Keep background progress quiet. For unavailable files, offer a way to locate the file or make it available locally. For interrupted jobs, preserve completed reviews and offer retry. For an empty project, offer to link a folder or add a file.
 

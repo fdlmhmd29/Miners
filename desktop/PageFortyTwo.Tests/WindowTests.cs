@@ -8,17 +8,21 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Xunit;
 
-namespace Miners.Tests;
+namespace PageFortyTwo.Tests;
 
 public class WindowTests
 {
+    [Fact]
+    public void StartupUriCanConstructTheWindow() =>
+        Assert.NotNull(typeof(MainWindow).GetConstructor(Type.EmptyTypes));
+
     [Fact]
     public void WorkspaceResizesAndKeepsSelection()
     {
         Exception? error = null;
         var thread = new Thread(() =>
         {
-            var file = Path.Combine(Path.GetTempPath(), $"miners-test-{Guid.NewGuid():N}.json");
+            var file = Path.Combine(Path.GetTempPath(), $"pagefortytwo-test-{Guid.NewGuid():N}.json");
             var store = new WorkspaceStore(file);
             try
             {
@@ -29,6 +33,8 @@ public class WindowTests
                 window.Show();
                 try
                 {
+                    Assert.Equal("Page Forty Two", window.Title);
+                    Assert.Equal("Search Page Forty Two", AutomationProperties.GetName((TextBox)window.FindName("Search")));
                     var files = (ListBox)window.FindName("FileList");
                     var vm = (Workspace)window.DataContext;
                     Assert.Equal(4, files.Items.Count);
@@ -163,7 +169,7 @@ public class WindowTests
 
     static void Capture(Window window, string name, int dpi = 96)
     {
-        if (Environment.GetEnvironmentVariable("MINERS_SCREENSHOTS") is not { } folder) return;
+        if (Environment.GetEnvironmentVariable("PAGEFORTYTWO_SCREENSHOTS") is not { } folder) return;
         window.UpdateLayout();
         var root = (FrameworkElement)window.Content;
         var width = root.ActualWidth > 0 ? root.ActualWidth : window.Width;
