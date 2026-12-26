@@ -15,11 +15,11 @@ Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after b
 
 The file names and provider labels are fictional. No Word documents, local folders or cloud accounts are accessed. Unavailable features in the navigation are disabled.
 
-The SDK in this workspace is installed under `.tools`. From the project directory in PowerShell, run the following commands to rebuild and test. On another machine with the .NET 10 SDK on PATH, substitute `dotnet` for the local executable. An initial test restore needs access to NuGet.
+From the project directory in PowerShell, use the .NET 10 SDK to build and test. If using a workspace-local SDK, substitute `.\.tools\dotnet\dotnet.exe` for `dotnet`. An initial test restore needs access to NuGet.
 
 ```powershell
-.\.tools\dotnet\dotnet.exe build desktop\PageFortyTwo.slnx -c Release
-.\.tools\dotnet\dotnet.exe test desktop\PageFortyTwo.slnx -c Release --no-build
+dotnet build desktop\PageFortyTwo.slnx -c Release
+dotnet test desktop\PageFortyTwo.slnx -c Release --no-build
 .\desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe
 ```
 
@@ -69,14 +69,15 @@ The first prototype reads one digital river-water form with six columns, horizon
 
 The [table extraction benchmark](BENCHMARK.md) compares the reader with a separate OCR experiment. The planned review screen keeps the printed table, source header and footnotes visible so the user can check the sample, date, class, units and qualifiers in context.
 
-From the project directory in PowerShell, supply a PDF, its one-based page number and a new output path. Replace the example input path with the actual path.
+After [installing the reader and test dependencies](CONTRIBUTING.md), supply a PDF, its one-based page number and a new output path. Try the fictional example first.
 
 ```powershell
-.venv\Scripts\python.exe water.py "C:\path\certificate.pdf" 6 private\review.md
+New-Item -ItemType Directory -Force private | Out-Null
+.\.venv\Scripts\python.exe water.py examples/river-water-demo.pdf 1 private\review.md
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-The local environment uses Python 3.12. On a fresh machine, create a virtual environment, install the dependencies listed in `pyproject.toml` and create the `private` directory first. Store client documents outside source control.
+Keep client documents outside source control. The sample PDF and the intended Markdown export show independent cases.
 
 ## Acceptance checks
 

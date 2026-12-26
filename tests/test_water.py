@@ -1,11 +1,23 @@
 import subprocess
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 import pymupdf
 import pytest
 
 from water import preview
+
+
+def test_public_demo_matches_the_printed_sample():
+    pdf = Path(__file__).parents[1] / "examples" / "river-water-demo.pdf"
+    data = pdf.read_bytes()
+    draft = preview(data, 1)
+    assert "DEMO-01" in draft and "12/05/2025" in draft
+    assert "PDF halaman 1" in draft and sha256(data).hexdigest() in draft
+    assert "Merkuri | 0,002 | <0,0005 | mg/L" in draft
+    assert "TSS | 50 | 0 | mg/L" in draft
+    assert "Suhu | [kosong] | [kosong] | °C" in draft
 
 
 def certificate(result="< 0,0005", header="Hasil", sample_type="Air Sungai", number="2"):

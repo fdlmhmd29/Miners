@@ -1,8 +1,12 @@
 /examples/*
 !/examples/surface-water.md
+!/examples/river-water-demo.pdf
 /private/
 /.tools/
 /.venv/
+/build/
+/dist/
+/*.egg-info/
 __pycache__/
 .pytest_cache/
 .coverage

@@ -1,19 +1,52 @@
 # Page Forty Two
 
+[![Windows and Python checks](https://github.com/fdlmhmd29/PageFortyTwo/actions/workflows/checks.yml/badge.svg)](https://github.com/fdlmhmd29/PageFortyTwo/actions/workflows/checks.yml)
+
 You updated a figure on page one. On page forty-two, the old figure remains.
 
-Page Forty Two is an offline Windows companion for environmental consultants working in Word. The goal is to trace report figures to their sources, spot inconsistencies and prepare reviewed evidence for an external AI.
+Page Forty Two helps environmental consultants organize the evidence behind a report. The project grew out of preparing Indonesian RKL-RPL monitoring reports in Word, with laboratory results, spreadsheets and supporting documents open alongside the report.
 
 ![Page Forty Two showing a fictional monitoring report and its supporting documents](design/screenshots/workspace-1160.png)
 
-The WPF prototype uses fictional documents. You can switch projects, search files, preview excerpts and save your place. A separate Python tool previews one digital river-water lab form. Document consistency checks and reviewed exports are planned.
+## Try the Windows preview
 
-## Try the desktop app
+Download the **win-x64 ZIP** from [Releases](https://github.com/fdlmhmd29/PageFortyTwo/releases). Install the [Windows x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) if needed. Extract the whole ZIP and open `PageFortyTwo.exe`. The preview is unsigned.
 
-On Windows with the .NET 10 SDK installed, run this command from the repository root.
+1. Press **Ctrl+K**, type `peta` and select a map. Open **Preview** and press **Esc** to return.
+2. Bookmark a supporting file with **Add to collection**. Bookmarks last for this session.
+3. Switch to the AMDAL project in **Overview** to see three main documents. Switch back to recover the previous selection.
+
+The desktop preview works offline with fictional documents. It stores selections and search text in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. Use sample queries only. Connecting folders, checking a live Word report and exporting reviewed evidence are [planned](ROADMAP.md).
+
+## Try the lab reader
+
+The separate Python tool reads one six-column digital river-water form. Download the source code, open PowerShell at the repository root and use Python 3.12. The initial install downloads dependencies. After setup the reader runs locally.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+New-Item -ItemType Directory -Force private | Out-Null
+.\.venv\Scripts\python.exe water.py examples/river-water-demo.pdf 1 private/demo.md
+```
+
+Compare [the fictional PDF](examples/river-water-demo.pdf) with `private/demo.md`. The draft includes the PDF page and file hash. Choose a new output filename each time to preserve earlier drafts.
+
+| Parameter | Printed result | What to verify |
+| --- | --- | --- |
+| Merkuri | `<0,0005 mg/L` | The less-than sign, decimal comma and precision are intact. |
+| TSS | `0 mg/L` | Zero is a measured value. |
+| Suhu | Blank | The draft shows `[kosong]` and keeps the printed unit. |
+
+**Check every result against the original.** The [benchmark](BENCHMARK.md) found three unit mismatches even on the form used to develop the reader. Scanned forms and unfamiliar layouts need manual review. The draft cannot determine regulatory compliance.
+
+## Build and contribute
+
+With the .NET 10 SDK on Windows, run the desktop project from the repository root.
 
 ```powershell
 dotnet run --project desktop/PageFortyTwo -c Release
 ```
 
-See the [project guide](PROJECT.md) for the keyboard shortcuts, test commands and Python preview. The [roadmap](ROADMAP.md) covers upcoming features.
+See [Contributing](CONTRIBUTING.md) for both test suites and how to report extraction errors safely. Use fictional inputs in public discussions. Never upload client reports, messages or workspace files.
+
+The [project guide](PROJECT.md) covers the workflow. The [example Markdown export](examples/surface-water.md) illustrates a future reviewed output using a separate fictional case.

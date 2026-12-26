@@ -1,0 +1,24 @@
+Page Forty Two
+Windows desktop preview
+
+Use 64-bit Windows on an x64 PC with the .NET 10 Desktop Runtime.
+https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+
+Extract all files together and run PageFortyTwo.exe. This preview is unsigned.
+No Python installation or Word account is needed for the sample workspace.
+
+Try Ctrl+K, type peta and press Enter. Select Preview and use Esc to return.
+In Overview, try the AMDAL project with three main documents. Switch back to
+see your previous selection. Bookmarks last until the window closes.
+
+All documents are fictional. The app saves selections and search text under
+%LOCALAPPDATA%\PageFortyTwo\workspace.json. Keep real client data out of
+the preview and public issue reports.
+
+The Python reader is available separately in the source repository.
+The desktop app cannot import real reports or check consistency yet.
+
+Source, documentation and issue tracker
+https://github.com/fdlmhmd29/PageFortyTwo
+
+The Microsoft Fluent icons have their own license in Fluent-Icons-LICENSE.txt.
