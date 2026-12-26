@@ -1,5 +1,7 @@
 # Contributing to Page Forty Two
 
+Original contributions to Page Forty Two are licensed under [AGPL-3.0-only](LICENSE). Submit only material you have the right to contribute and preserve third-party copyright and license notices.
+
 You can help by testing the sample workspace at different display widths, reporting a reading error in a fictional table or adding a regression test for an unsupported layout.
 
 ## Keep client records private

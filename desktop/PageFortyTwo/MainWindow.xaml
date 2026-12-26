@@ -160,6 +160,9 @@
                             <TextBlock Text="Display density" Style="{StaticResource Heading}"/>
                             <CheckBox x:Name="Compact" Content="Use compact rows" Margin="0,14" Checked="DensityChanged" Unchecked="DensityChanged"/>
                             <TextBlock Text="Compact rows last until you close Page Forty Two. Your place in each project is saved on this computer." TextWrapping="Wrap"/>
+                            <TextBlock Text="License" Style="{StaticResource Heading}" Margin="0,24,0,8"/>
+                            <TextBlock Text="Copyright © 2026 Page Forty Two contributors" TextWrapping="Wrap"/>
+                            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Text="You can redistribute and modify Page Forty Two under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). This software comes without warranty. See LICENSE.txt in the app folder for the full terms and START-HERE.txt in the release ZIP for the source link."/>
                         </StackPanel>
                         <StackPanel x:Name="Library">
                             <StackPanel x:Name="MainDocument">

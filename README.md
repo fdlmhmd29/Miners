@@ -1,6 +1,7 @@
 # Page Forty Two
 
 [![Windows and Python checks](https://github.com/fdlmhmd29/PageFortyTwo/actions/workflows/checks.yml/badge.svg)](https://github.com/fdlmhmd29/PageFortyTwo/actions/workflows/checks.yml)
+[![License AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
 You updated a figure on page one. On page forty-two, the old figure remains.
 
@@ -50,3 +51,15 @@ dotnet run --project desktop/PageFortyTwo -c Release
 See [Contributing](CONTRIBUTING.md) for both test suites and how to report extraction errors safely. Use fictional inputs in public discussions. Never upload client reports, messages or workspace files.
 
 The [project guide](PROJECT.md) covers the workflow. The [example Markdown export](examples/surface-water.md) illustrates a future reviewed output using a separate fictional case.
+
+## License
+
+Copyright © 2026 Page Forty Two contributors.
+
+Page Forty Two is free software. You can redistribute it and modify it under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). This covers the original project code, including the Windows app and Python reader. It comes without warranty, including any implied warranty of merchantability or fitness for a particular purpose.
+
+Starting with **v0.1.0-preview.2**, each Windows release includes the license and links to the corresponding source at the same tag. See [Releases](https://github.com/fdlmhmd29/PageFortyTwo/releases) for the downloads. The project license does not grant rights to client documents.
+
+### Third-party components
+
+The [Fluent icons](desktop/PageFortyTwo/Fluent-Icons-LICENSE.txt), [.NET app host](desktop/PageFortyTwo/DotNet-AppHost-LICENSE.txt), [Ponytail](.agents/skills/ponytail/LICENSE), [ECC Python patterns](.agents/skills/python-patterns/LICENSE) and [ECC Python testing](.agents/skills/python-testing/LICENSE) retain their MIT notices. The Python reader uses [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) under its AGPLv3 option. The Windows ZIP does not bundle Python or PyMuPDF.

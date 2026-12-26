@@ -2,7 +2,9 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <Product>Page Forty Two</Product>
-    <Version>0.1.0-preview.1</Version>
+    <Version>0.1.0-preview.2</Version>
+    <Copyright>Copyright © 2026 Page Forty Two contributors</Copyright>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <AssemblyTitle>Page Forty Two</AssemblyTitle>
     <ApplicationIcon>PageFortyTwo.ico</ApplicationIcon>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -12,6 +14,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="PageFortyTwo.ico" />
+    <None Include="../../LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="DotNet-AppHost-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Update="START-HERE.txt" CopyToPublishDirectory="PreserveNewest" />
     <None Update="Fluent-Icons-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

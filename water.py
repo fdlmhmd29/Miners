@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Page Forty Two contributors
 """Local review preview for the six-column digital river-water lab form."""
 
 import argparse
