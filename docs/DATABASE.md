@@ -4,7 +4,7 @@ The [domain model](DOMAIN.md) defines the business rules and the [glossary](GLOS
 
 ## Phase 3A storage review
 
-[WorkspaceDatabase](desktop/PageFortyTwo.Storage/WorkspaceDatabase.cs) implements schema version 1 for companies, projects, semesters and their selection. Only the tests use it. The caller provides a private local file in an existing directory. Files and backups are unencrypted. Use invented records and keep them outside source control and sync folders. No sample JSON is read or imported.
+[WorkspaceDatabase](../desktop/PageFortyTwo.Storage/WorkspaceDatabase.cs) implements schema version 1 for companies, projects, semesters and their selection. Only the tests use it. The caller provides a private local file in an existing directory. Files and backups are unencrypted. Use invented records and keep them outside source control and sync folders. No sample JSON is read or imported.
 
 - Create reserves a new path. Open requires a recognized existing file. Unsupported versions, incomplete tables and broken foreign keys stop opening. No automatic upgrades run.
 - A project explicitly uses semesters or has no period. Opening a semester selects it in the same transaction. Selecting a periodic project again resumes its last valid semester. With no previous choice, explicitly open a semester. Each project preserves its own choice.

@@ -46,4 +46,4 @@ A consultant has two companies with projects named Pelaksanaan RKL-RPL. Renaming
 
 ## Recording decisions
 
-Use a numbered file under `ADR/` when a choice materially affects evidence, compatibility, privacy or recovery. Include the status, context, alternatives, decision, consequences and checks. Link the relevant requirements. If the decision changes, link its successor and keep the original rationale.
+Use a numbered file under `docs/ADR/` when a choice materially affects evidence, compatibility, privacy or recovery. Include the status, context, alternatives, decision, consequences and checks. Link the relevant requirements. If the decision changes, link its successor and keep the original rationale.

@@ -26,7 +26,7 @@ Read LICENSE.txt for the full terms.
 
 Download the corresponding source for this build from
 https://github.com/fdlmhmd29/PageFortyTwo/archive/refs/tags/v0.1.0-preview.2.zip
-Build instructions are in CONTRIBUTING.md in that archive.
+Build instructions are in docs/CONTRIBUTING.md in that archive.
 
 The Microsoft Fluent icons and .NET app host retain their MIT notices in
 Fluent-Icons-LICENSE.txt and DotNet-AppHost-LICENSE.txt.

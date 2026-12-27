@@ -4,7 +4,7 @@
 
 ## Context
 
-[WorkspaceStore](../desktop/PageFortyTwo/WorkspaceStore.cs) keeps preview settings in a dictionary keyed by company and project names. [Workspace](../desktop/PageFortyTwo/Workspace.cs) restores a matching filename or selects the first visible item. This is convenient for a fixed demonstration. A rename, repeated name or missing record can make that fallback unsafe for real evidence.
+[WorkspaceStore](../../desktop/PageFortyTwo/WorkspaceStore.cs) keeps preview settings in a dictionary keyed by company and project names. [Workspace](../../desktop/PageFortyTwo/Workspace.cs) restores a matching filename or selects the first visible item. This is convenient for a fixed demonstration. A rename, repeated name or missing record can make that fallback unsafe for real evidence.
 
 ## Storage decision
 

@@ -14,7 +14,7 @@ Use the [most recent preview](https://github.com/fdlmhmd29/PageFortyTwo/releases
 
 - The Windows preview uses fictional documents. It stores search text, filters, names and selections in plain JSON at `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. It can read the older `%LOCALAPPDATA%\Miners\workspace.json` on first launch. Keep real details out of sample searches.
 - Missing or unreadable settings can result in a fresh state. The preview may retry failed saves without warning. Keep settings disposable. It has no tested database backup or recovery facility.
-- The [standalone reader](water.py) opens a PDF and writes an unverified Markdown file to the requested path. A draft can contain sample identifiers, results and a source digest. Keep inputs and outputs in a private local folder. Cloud sync software may copy files even when the app works offline.
+- The [standalone reader](../water.py) opens a PDF and writes an unverified Markdown file to the requested path. A draft can contain sample identifiers, results and a source digest. Keep inputs and outputs in a private local folder. Cloud sync software may copy files even when the app works offline.
 - The Windows ZIP is unsigned. Check its hash against the published checksum to detect a mismatch. A checksum alone does not establish publisher identity.
 
 ## Risks to check before real use

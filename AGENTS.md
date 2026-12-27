@@ -1,12 +1,12 @@
 # Page Forty Two
 
-Page Forty Two prepares traceable environmental project evidence for export to an external AI. The existing prototype is a local Python application. The [project plan](PROJECT.md) describes a Windows desktop interface in C# and WPF with Python extraction. Keep the application usable offline. Rust and embedded AI are out of scope.
+Page Forty Two prepares traceable environmental project evidence for export to an external AI. The existing prototype is a local Python application. The [project plan](docs/PROJECT.md) describes a Windows desktop interface in C# and WPF with Python extraction. Keep the application usable offline. Rust and embedded AI are out of scope.
 
 ## Development workflow
 
-Use the [development lifecycle](SDLC.md) for each increment. Connect affected [requirements](REQUIREMENTS.md) to the [test plan](TESTING.md) and report pending consultant checks separately. Follow [security and privacy guidance](SECURITY.md) for sensitive changes.
+Use the [development lifecycle](docs/SDLC.md) for each increment. Connect affected [requirements](docs/REQUIREMENTS.md) to the [test plan](docs/TESTING.md) and report pending consultant checks separately. Follow [security and privacy guidance](docs/SECURITY.md) for sensitive changes.
 
-Use the [domain model](DOMAIN.md) and [glossary](GLOSSARY.md) when changing workflow rules, screen labels or tests. Read the applicable project skills before working on code.
+Use the [domain model](docs/DOMAIN.md) and [glossary](docs/GLOSSARY.md) when changing workflow rules, screen labels or tests. Read the applicable project skills before working on code.
 
 - [Ponytail](.agents/skills/ponytail/SKILL.md) guides scope and dependency choices. Solve the smallest complete user task. Reuse existing code and standard libraries where they fit.
 - [ECC Python patterns](.agents/skills/python-patterns/SKILL.md) guides Python implementation and review.
