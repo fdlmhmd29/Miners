@@ -12,6 +12,8 @@ namespace PageFortyTwo.Tests;
 
 public class WindowTests
 {
+    static readonly int[] TestWidths = [1160, 800, 440, 350];
+
     [Fact]
     public void StartupUriCanConstructTheWindow() =>
         Assert.NotNull(typeof(MainWindow).GetConstructor(Type.EmptyTypes));
@@ -46,7 +48,7 @@ public class WindowTests
                     Assert.Same(vm.MainDocuments[0], ((StackPanel)window.FindName("Reader")).DataContext);
                     ((Button)window.FindName("CloseReader")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.True(add.IsVisible);
-                    foreach (int width in new[] { 1160, 800, 440, 350 })
+                    foreach (int width in TestWidths)
                     {
                         window.Width = width;
                         window.UpdateLayout();

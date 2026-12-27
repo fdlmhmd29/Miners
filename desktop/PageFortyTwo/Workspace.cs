@@ -32,9 +32,11 @@ public sealed class Workspace : INotifyPropertyChanged
         this.project = project;
         query = state.Query;
         format = state.Format;
-        site = company.Sites.Contains(state.Site ?? "") ? state.Site : company.Sites.FirstOrDefault();
-        period = project.Periods.Contains(state.Period ?? "") ? state.Period : project.Periods.LastOrDefault();
-        selected = Visible.FirstOrDefault(file => file.Name == state.SelectedDocument) ?? Visible.FirstOrDefault();
+        site = Sites.Contains(state.Site ?? "") ? state.Site : Sites.Count > 0 ? Sites[0] : null;
+        period = Periods.Contains(state.Period ?? "") ? state.Period : Periods.Count > 0 ? Periods[^1] : null;
+        var files = Visible;
+        selected = files.FirstOrDefault(file => file.Name == state.SelectedDocument)
+            ?? (files.Count > 0 ? files[0] : null);
     }
 
     public string Company => company.Name;
@@ -124,7 +126,7 @@ public sealed class Workspace : INotifyPropertyChanged
     void Refresh()
     {
         var files = Visible;
-        var next = selected != null && files.Contains(selected) ? selected : files.FirstOrDefault();
+        var next = selected != null && files.Contains(selected) ? selected : files.Count > 0 ? files[0] : null;
         Changed(nameof(Query));
         Changed(nameof(Format));
         Changed(nameof(Visible));
