@@ -1,12 +1,12 @@
 # Windows application architecture
 
-The [Windows solution](desktop/PageFortyTwo.slnx) contains a WPF desktop project and an xUnit test project. The [workspace view model](desktop/PageFortyTwo/Workspace.cs) holds fictional documents in memory, and the [workspace store](desktop/PageFortyTwo/WorkspaceStore.cs) saves the active company, project, site, period, filters and selection per project to `workspace.json` under local application data. The [Python reader](water.py) runs independently. Database storage, the worker protocol and Word integration remain planned.
+The [Windows solution](desktop/PageFortyTwo.slnx) contains a WPF desktop project, a separate [SQLite library](desktop/PageFortyTwo.Storage/WorkspaceDatabase.cs) and xUnit tests. Only the test project references the library during storage review. The [workspace view model](desktop/PageFortyTwo/Workspace.cs) holds fictional documents in memory, and the [workspace store](desktop/PageFortyTwo/WorkspaceStore.cs) saves the active company, project, site, period, filters and selection per project to `workspace.json` under local application data. The [Python reader](water.py) runs independently. The worker protocol and Word integration remain planned.
 
 Page Forty Two saves settings in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. If that file is missing, it reads the previous `%LOCALAPPDATA%\Miners\workspace.json` when available. It leaves the old file unchanged.
 
 ## Decisions
 
-The [local processing decision](ADR/0001-local-evidence.md) records the rationale for keeping evidence on the workstation. The [workspace identity proposal](ADR/0002-workspace-identity.md) is under consideration for Phase 3A.
+The [local processing decision](ADR/0001-local-evidence.md) records the rationale for keeping evidence on the workstation. The [workspace identity decision](ADR/0002-workspace-identity.md) covers Phase 3A storage.
 
 The [domain model](DOMAIN.md) separates decisions about workspaces, documents, evidence and report preparation within the same application. A real workspace selects a company, project and applicable period. A site can qualify evidence independently of that selection. The table below describes the target architecture.
 

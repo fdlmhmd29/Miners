@@ -4,6 +4,7 @@ Dates use the GitHub publication time in UTC. Both published builds are Windows 
 
 ## Unreleased
 
+- Added an isolated SQLite library and recovery tests for companies, projects and semester selections. The desktop preview continues to use fictional workspaces.
 - Added Ruff and .NET analyzer checks, automated Windows candidate packaging and SHA-256 generation. Documented maintainer review, maintenance and privacy checks for future local diagnostics.
 
 - Added a [domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) for company-wide projects, semester reports and evidence reuse. Updated the planned acceptance checks.
