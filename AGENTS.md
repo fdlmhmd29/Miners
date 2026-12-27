@@ -9,6 +9,7 @@ Use the [development lifecycle](docs/SDLC.md) for each increment. Connect affect
 Use the [domain model](docs/DOMAIN.md) and [glossary](docs/GLOSSARY.md) when changing workflow rules, screen labels or tests. Read the applicable project skills before working on code.
 
 - [Ponytail](.agents/skills/ponytail/SKILL.md) guides scope and dependency choices. Solve the smallest complete user task. Reuse existing code and standard libraries where they fit.
+- [Impeccable for WPF](.agents/skills/impeccable-wpf/SKILL.md) guides desktop UI changes and critiques. Follow the [Fluent design guide](docs/DESIGN.md), check the native controls and review fictional examples at wide and narrow widths.
 - [ECC Python patterns](.agents/skills/python-patterns/SKILL.md) guides Python implementation and review.
 - [ECC Python testing](.agents/skills/python-testing/SKILL.md) guides pytest work. Reproduce bugs with a failing test, implement the fix and run the affected tests.
 
@@ -26,7 +27,9 @@ Work on a focused branch and submit changes through a pull request. Link the rel
 
 ## Skill sources
 
-These are project-local copies with MIT licenses alongside each skill. Review upstream changes before updating.
+Ponytail and ECC are project-local copies with MIT licenses alongside each skill. Review upstream changes before updating.
 
 - [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail)
 - [ECC](https://github.com/affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills)
+
+The WPF skill is original project guidance informed by [Impeccable's design review methods](https://github.com/pbakaus/impeccable/tree/6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a/.agents/skills/impeccable/reference). It uses the existing docs and requires no external installation or hooks.

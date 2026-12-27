@@ -8,7 +8,7 @@ These groups map [requirements](REQUIREMENTS.md) to actual test names. Run the a
 
 | Group | Tests | What they check |
 | --- | --- | --- |
-| D1 | [WindowTests](../desktop/PageFortyTwo.Tests/WindowTests.cs) · `StartupUriCanConstructTheWindow`, `WorkspaceResizesAndKeepsSelection` | Startup constructor, four widths, search, navigation, multiple main documents and restoration in a second window. |
+| D1 | [WindowTests](../desktop/PageFortyTwo.Tests/WindowTests.cs) · `StartupUriCanConstructTheWindow`, `WorkspaceResizesAndKeepsSelection` | Startup, four widths, native action names and patterns, single selection, bookmark changes, long names, search, navigation, distinct AMDAL previews and restoration in a second window. |
 | D2 | [WorkspaceTests](../desktop/PageFortyTwo.Tests/WorkspaceTests.cs) · `FilteringKeepsOnlyAVisibleSelection`, `BookmarksAreSessionOnlyAndRemovingTheLastClearsSelection`, `RestoresSelectionFiltersSiteAndPeriod` | Sample selection, filters, bookmark lifetime and saved context. A restored period label alone cannot establish file eligibility. |
 | D3 | [WorkspaceStoreTests](../desktop/PageFortyTwo.Tests/WorkspaceStoreTests.cs) · `FirstLaunchReadsOldWorkspaceAndSavesOnlyToNewFile`, `StoreRoundTripsAndToleratesAMissingOrCorruptFile` | JSON settings, previous app path and invalid input fallback. Database restoration is a separate test. |
 | D4 | [WorkspaceDatabaseTests](../desktop/PageFortyTwo.Tests/WorkspaceDatabaseTests.cs) · `CompaniesAndSemestersSurviveRenamesAndRestart`, `InvalidSelectionsNeverChangeTheActiveProject`, `RestoringACompanyPreservesProjectArchiveDecisions` | Stable IDs, same names across companies, period ownership, archive, explicit reselection and isolation from sample settings. |
@@ -45,6 +45,23 @@ Copy this table into an issue or release note. Keep private findings in the [sec
 | Build and environment | Scenario and requirement | Reviewer and date | Observed result | Pass, fail or blocked | Follow-up and retest |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
+
+## Native interface review
+
+Run the WPF tests on Windows from the repository root. For fresh local captures use a new output directory and the fictional workspace. Review the images before updating the references in `design/screenshots`.
+
+```powershell
+$env:PAGEFORTYTWO_SCREENSHOTS = (New-Item -ItemType Directory -Path ".tools/review-$([guid]::NewGuid())").FullName
+try {
+    dotnet test desktop/PageFortyTwo.slnx -c Release --filter FullyQualifiedName~WindowTests
+} finally {
+    Remove-Item Env:PAGEFORTYTWO_SCREENSHOTS
+}
+```
+
+Compare the 350, 440, 800 and 1160 unit layouts. The 800 unit capture uses 144 dpi. Inspect company and period visibility, file icons, action labels, keyboard focus and clipping. For a narrow window, check that the main preview's tooltip and accessible name identify the file.
+
+For **UAT-01**, use [Accessibility Insights for Windows FastPass](https://accessibilityinsights.io/docs/windows/getstarted/fastpass/) on the running fictional workspace. Scan Documents and Overview separately. In the keyboard pass, tab to the list, change selection with the arrow keys, add and remove a bookmark, then open a preview and return with Esc. Check that the active control remains visible and reachable. Repeat at the specified display scales and in high contrast. Record the screen, width, failing control and observed behavior. Keep scan files private. A passing automation peer test or static capture cannot establish keyboard usability.
 
 ## Performance
 

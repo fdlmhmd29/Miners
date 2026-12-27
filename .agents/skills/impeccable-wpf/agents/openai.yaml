@@ -1,0 +1,4 @@
+interface:
+  display_name: "Impeccable for Page Forty Two"
+  short_description: "Review Fluent WPF screens and native accessibility"
+  default_prompt: "Use $impeccable-wpf to review the Page Forty Two workspace alongside Word and prioritize usability issues."
