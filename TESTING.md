@@ -34,6 +34,7 @@ A consultant performs user acceptance testing (UAT) using the same build that wi
 | UAT-07 · Phase 8 | Change the same site's facility area on the first page and leave an older figure in a later table. Include a different site's area. Correct the mismatch in Word and recheck. | Show both matching-context locations, leave unrelated values alone and clear the finding after the correction. No automatic edits. |
 | UAT-08 · Phase 9 | Create a document from a blank template, with an unrelated message unassigned in Inbox. | The new file contains neither the other company's data nor the unassigned message. The template is unchanged. |
 | UAT-09 · Phase 3C | Link a Semester I report, then a correction to that report. Switch to Semester II before it has a file. Link a different report with the same filename in another folder. Switch back and restart. Check AMDAL separately. | Semester II starts empty. Each period opens only its own main report and the heading matches. Both revisions stay in Semester I. AMDAL retains its distinct KA, ANDAL and RKL-RPL documents without creating a monitoring project. |
+| UAT-10 · Before enabling diagnostics | Follow the [local diagnostics checks](SECURITY.md#local-diagnostics-requirements) with fictional markers and simulated failures. Preview, save and clear the records. | Only permitted fields appear. No marker reaches diagnostics or the export. Verify local deletion, bounded retention and no automatic transmission. |
 
 ### Record one result per scenario
 
@@ -50,6 +51,6 @@ Use the [provisional targets](ROADMAP.md#performance-targets-to-validate). Recor
 ## Release checks
 
 1. Match the release commit to a successful [Checks run](https://github.com/fdlmhmd29/PageFortyTwo/actions/workflows/checks.yml). Verify the build version, changelog, license, third-party notices and source link.
-2. Follow the [publish instructions](CONTRIBUTING.md#run-the-checks). Inspect the packaged files for client material. Extract into a clean folder, launch the executable, check Settings and preview a fictional document. Record the runtime and whether a clean machine was tested.
+2. Follow the [candidate instructions](CONTRIBUTING.md#build-a-windows-candidate). Verify the checksum and inspect the packaged files for client material. Extract into a clean folder, launch the executable, check Settings and preview a fictional document. Record the runtime and whether a clean machine was tested.
 3. Link the applicable UAT results and flag anything unverified. Apply the [completion criteria](SDLC.md#what-counts-as-done). A sample-only preview must describe its limits.
 4. Publish the ZIP, SHA-256 checksum and corresponding source at the same tag. Download again, compare the hash and check the source archive. Record failures and verify any correction.

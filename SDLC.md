@@ -38,6 +38,12 @@ A consultant has two companies with projects named Pelaksanaan RKL-RPL. Renaming
 - Triage [ordinary reports](https://github.com/fdlmhmd29/PageFortyTwo/issues) by impact. Address data disclosure, loss and wrong evidence first. Follow the [private reporting process](SECURITY.md) for vulnerabilities.
 - When retiring a version or feature, document the last supported version and how to preserve or migrate data. Verify a restore before removing any app-managed records. Leave source documents untouched. Describe any data that cannot be migrated and obtain an explicit decision before destructive cleanup.
 
+## Maintenance
+
+- Weekly, review Dependabot, secret scanning and CodeQL alerts. Handle suspected disclosures immediately through the [private response process](SECURITY.md). Verify proposed dependency fixes in a pull request before merging.
+- Monthly, review Python and .NET support, pinned dependencies, GitHub Actions versions, runner changes and repeated build failures. Give priority to issues that threaten evidence or recovery.
+- After a defect, record the affected version, impact, cause, workaround and owner. Use a private record for sensitive details. Reproduce with fictional inputs, add a regression test and link the passing result to the fix. Add a recovery step to the [test plan](TESTING.md) if the failure can recur during an upgrade or release.
+
 ## Recording decisions
 
 Use a numbered file under `ADR/` when a choice materially affects evidence, compatibility, privacy or recovery. Include the status, context, alternatives, decision, consequences and checks. Link the relevant requirements. If the decision changes, link its successor and keep the original rationale.

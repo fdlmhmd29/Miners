@@ -84,7 +84,7 @@ def test_cli_keeps_existing_review(tmp_path):
     subprocess.run(command, check=True)
     assert output.read_text(encoding="utf-8") == preview(pdf.read_bytes(), 1)
     output.write_text("reviewed", encoding="utf-8")
-    assert subprocess.run(command, capture_output=True).returncode != 0
+    assert subprocess.run(command, check=False, capture_output=True).returncode != 0
     assert output.read_text(encoding="utf-8") == "reviewed"
 
 

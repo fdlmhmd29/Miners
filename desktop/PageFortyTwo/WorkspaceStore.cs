@@ -21,6 +21,8 @@ public sealed class WorkspaceState
 
 public sealed class WorkspaceStore
 {
+    static readonly JsonSerializerOptions WriteOptions = new() { WriteIndented = true };
+
     static readonly string LocalData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     public static string DefaultPath => Path.Combine(LocalData, "PageFortyTwo", "workspace.json");
 
@@ -53,7 +55,7 @@ public sealed class WorkspaceStore
     {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         var temp = file + ".tmp";
-        File.WriteAllText(temp, JsonSerializer.Serialize(state, new JsonSerializerOptions { WriteIndented = true }));
+        File.WriteAllText(temp, JsonSerializer.Serialize(state, WriteOptions));
         File.Move(temp, file, overwrite: true);
     }
 }

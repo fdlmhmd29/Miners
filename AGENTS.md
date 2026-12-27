@@ -14,6 +14,8 @@ Use the [domain model](DOMAIN.md) and [glossary](GLOSSARY.md) when changing work
 
 Keep designs simple. When choosing how much to test, prioritize evidence integrity over a small diff or a coverage number. Report what was verified and any remaining gaps.
 
+Work on a focused branch and submit changes through a pull request. Link the relevant requirement or maintenance task, inspect the diff for unrelated or private material and report checks that failed or were skipped. Leave approval, merging and release publication to the human maintainer. Keep repository protections in place when a check fails.
+
 ## Evidence integrity
 
 - The supplied examples span different companies, projects, cases and use cases. Treat each as an independent format sample until its relationship to another source is confirmed. Shared folders, similar names and matching values do not establish that link.

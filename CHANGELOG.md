@@ -4,8 +4,9 @@ Dates use the GitHub publication time in UTC. Both published builds are Windows 
 
 ## Unreleased
 
-- Added a [domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) for company-wide projects, semester reports and evidence reuse. Updated the planned acceptance checks. The preview is unchanged.
+- Added Ruff and .NET analyzer checks, automated Windows candidate packaging and SHA-256 generation. Documented maintainer review, maintenance and privacy checks for future local diagnostics.
 
+- Added a [domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) for company-wide projects, semester reports and evidence reuse. Updated the planned acceptance checks.
 - Documented the [development lifecycle](SDLC.md), linked [requirements](REQUIREMENTS.md) to automated and consultant checks, and defined the scope of Phase 3A.
 - Added [private vulnerability reporting instructions](SECURITY.md) and a process for recording architecture decisions.
 

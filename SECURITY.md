@@ -31,8 +31,16 @@ These are design requirements for upcoming work. Each check uses fictional data.
 
 ## Privacy checks
 
+When a change introduces a file reader, database, external call, diagnostic event or workflow permission, identify what it can read, where the information could go and how a failed operation is contained. Include a failed or unauthorized input in the test plan. Review client material separately from GitHub's credential checks.
+
 Before a commit or release, inspect staged paths, diffs and archive contents. Check screenshots, sample metadata and test output for identifying details. Keep client files, real database copies, caches, drafts and backups outside the repository. Ignore rules are a second line of defense.
 
 If exposure or corruption is suspected, pause affected exports and sharing. Identify the affected revision and recipients privately. Preserve the original and last known-good copy, restrict access, and coordinate recovery with the data owner. Confirm the corrected behavior using the [test plan](TESTING.md) before resuming the affected workflow.
 
 For real workspaces, plan retention and deletion with the data owner. Distinguish removing a link, archiving a project, clearing local records and deleting an original file. Document backup locations and how long copies are retained. No retention period is assumed.
+
+## Local diagnostics requirements
+
+Diagnostics are planned under PRIV-01. Keep them local with no automatic uploads. Allow only fixed operation names, coarse error codes, elapsed time, aggregate counts and build version. Exclude paths, searches, document text, identifiers, values, raw exceptions and credentials. Bound local retention and provide a clear action to erase records. Any export requires a visible preview and an explicit local save.
+
+Before enabling diagnostics, use a synthetic company name, path and measurement as markers. Force a failed save and a failed extraction, then inspect stored records and the exported file. Verify the markers are absent, the failure category is useful, clearing works and no network request is made. Track this in [UAT-10](TESTING.md#consultant-acceptance).
