@@ -170,7 +170,9 @@ public partial class MainWindow : Window
 
     void UpdateEmpty()
     {
-        Empty.Visibility = Show(workspace.Visible.Count == 0);
+        var hasFiles = workspace.Visible.Count > 0;
+        FileList.Visibility = Show(hasFiles);
+        Empty.Visibility = Show(!hasFiles);
         Empty.Text = workspace.InCollection && workspace.Count == 0
             ? "Choose a supporting document and select Add to collection to bookmark it here."
             : "No documents match these filters.";

@@ -2,6 +2,8 @@ using System.IO;
 using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -55,8 +57,10 @@ public class WindowTests
                         Assert.Equal(width >= 740, ((FrameworkElement)window.FindName("Sidebar")).IsVisible);
                         Assert.True(files.ActualWidth < width && files.ActualWidth > 290);
                         Assert.Same(vm.Files[0], files.SelectedItem);
+                        CheckDocumentActions(window, vm, files);
                         Capture(window, width);
                     }
+                    CheckLongNames(window, vm);
                     var search = (TextBox)window.FindName("Search");
                     var source = PresentationSource.FromVisual(window)!;
                     void KeyPress(Key key) => window.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, key)
@@ -77,9 +81,15 @@ public class WindowTests
                     ((RadioButton)window.FindName("Collections")).IsChecked = true;
                     Assert.Empty(files.Items);
                     Assert.Null(vm.Selected);
+                    Assert.False(files.IsVisible);
+                    Assert.True(((TextBlock)window.FindName("Empty")).IsVisible);
+                    ((RadioButton)window.FindName("Home")).IsChecked = true;
+                    Assert.Equal($"Open documents for {vm.Company}, {vm.Project}",
+                        AccessibleName((Button)window.FindName("Resume")));
 
                     // Phase 2: each project keeps its own selection across switching and restart.
                     ((RadioButton)window.FindName("Documents")).IsChecked = true;
+                    Assert.True(files.IsVisible);
                     vm.Query = "pdf";
                     vm.Selected = vm.Files[2];
                     ((RadioButton)window.FindName("Overview")).IsChecked = true;
@@ -95,6 +105,8 @@ public class WindowTests
                     Assert.Equal("AMDAL", amdal.Project);
                     Assert.Equal(3, amdal.MainDocuments.Count);
                     Assert.Equal(3, ((ItemsControl)window.FindName("MainList")).Items.Count);
+                    for (int i = 0; i < amdal.MainDocuments.Count; i++)
+                        Assert.Equal($"Preview {amdal.MainDocuments[i].Name}", AccessibleName(PreviewButton(window, i)));
                     PreviewButton(window, 2).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Same(amdal.MainDocuments[2], ((StackPanel)window.FindName("Reader")).DataContext);
                     ((Button)window.FindName("CloseReader")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -152,6 +164,56 @@ public class WindowTests
         if (error != null) ExceptionDispatchInfo.Capture(error).Throw();
     }
 
+    static string AccessibleName(Button button)
+    {
+        var peer = UIElementAutomationPeer.CreatePeerForElement(button);
+        Assert.NotNull(peer);
+        Assert.Equal(AutomationControlType.Button, peer.GetAutomationControlType());
+        Assert.NotNull(peer.GetPattern(PatternInterface.Invoke));
+        return peer.GetName();
+    }
+
+    static void CheckDocumentActions(Window window, Workspace vm, ListBox files)
+    {
+        var provider = UIElementAutomationPeer.CreatePeerForElement(files).GetPattern(PatternInterface.Selection);
+        Assert.False(Assert.IsAssignableFrom<ISelectionProvider>(provider).CanSelectMultiple);
+        var mainList = (ItemsControl)window.FindName("MainList");
+        Assert.Equal("Main documents", UIElementAutomationPeer.CreatePeerForElement(mainList).GetName());
+        Assert.Equal($"Preview {vm.MainDocuments[0].Name}", AccessibleName(PreviewButton(window, 0)));
+        Assert.Equal("Preview", AccessibleName((Button)window.FindName("PreviewButton")));
+        var actions = new[] { (Button)window.FindName("Add"), (Button)window.FindName("AddNarrow") };
+        var action = Assert.Single(actions, b => b.IsVisible);
+        Assert.Equal("Add to collection", AccessibleName(action));
+        action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.Equal("Remove bookmark", AccessibleName(action));
+        Assert.Equal(1, vm.Count);
+        files.SelectedIndex = 1;
+        Assert.Equal("Add to collection", AccessibleName(action));
+        Assert.Equal(1, vm.Count);
+        files.SelectedIndex = 0;
+        action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.Equal(0, vm.Count);
+        Assert.Equal("Add to collection", AccessibleName(action));
+    }
+
+    static void CheckLongNames(Window window, Workspace original)
+    {
+        const string company = "PT Contoh Pengelolaan Lingkungan dan Pemantauan Kualitas Air Nusantara";
+        const string report = "Laporan Pelaksanaan Pengelolaan dan Pemantauan Lingkungan Semester II 2026.docx";
+        var sample = SampleData.Companies[0];
+        var project = sample.Projects[0] with { MainDocuments = [original.MainDocuments[0] with { Name = report }] };
+        window.DataContext = new Workspace(sample with { Name = company, Projects = [project] }, project, new ProjectState());
+        window.UpdateLayout();
+        var link = (Button)window.FindName("CompanyLink");
+        Assert.Equal(company, AccessibleName(link));
+        var label = Assert.IsType<TextBlock>(link.Content);
+        Assert.True(label.ActualHeight > label.FontSize * 2);
+        Assert.True(link.ActualWidth < window.ActualWidth);
+        Assert.Equal($"Preview {report}", AccessibleName(PreviewButton(window, 0)));
+        window.DataContext = original;
+        window.UpdateLayout();
+    }
+
     static Button PreviewButton(Window window, int index)
     {
         window.UpdateLayout();
@@ -161,7 +223,7 @@ public class WindowTests
 
     static Button? FindPreview(DependencyObject root)
     {
-        if (root is Button button && AutomationProperties.GetName(button) == "Preview main document") return button;
+        if (root is Button button) return button;
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
             if (FindPreview(VisualTreeHelper.GetChild(root, i)) is { } found) return found;
         return null;

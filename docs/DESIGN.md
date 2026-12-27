@@ -36,6 +36,20 @@ For example, a facility area appears as 12 ha in the introduction and 10 ha in a
 - Support compact and comfortable spacing, keyboard focus, accessible names, high contrast and display scaling. Keep status understandable without color. Preserve tab order when panes collapse.
 - Keep background progress quiet. For unavailable files, offer a way to locate the file or make it available locally. For interrupted jobs, preserve completed reviews and offer retry. For an empty project, offer to link a folder or add a file.
 
+## Reviewing the workspace
+
+Use the [WPF review skill](../.agents/skills/impeccable-wpf/SKILL.md) for an [Impeccable](https://impeccable.style/docs/)-informed critique. Keep this guide and the [project workflow](PROJECT.md) as the design context. In Codex, for example, ask `$impeccable-wpf review the supporting document list beside Word`.
+
+| Task | What the consultant should see or hear |
+| --- | --- |
+| Confirm the company before choosing a file | Keep the company legible when navigation collapses. Wrap long names and expose the full name to Windows UI Automation. |
+| Select a supporting file | Show a vertical accent, heavier filename and selection background. Selection leaves the collection count unchanged. |
+| Save a bookmark | Show **Add to collection** or **Remove bookmark** for the selected file. The visible action and accessible name should agree at every width. |
+| Choose among several main documents | Give each preview button a name containing the filename. Keep the complete name available when narrow layouts show only an icon or a shortened label. |
+| Recover from an interruption | State which action failed, what was preserved and the next safe step. Only offer actions the current build can perform. |
+
+Compare the [narrow](../design/screenshots/workspace-350.png) and [wide](../design/screenshots/workspace-1160.png) layouts. Use the [native checks](TESTING.md#native-interface-review) to verify interactions the screenshots cannot demonstrate.
+
 ## Earlier screen concepts
 
 These references preserve layout and interaction ideas. Use the Fluent reference above for styling and icons. There is no separate Settings mockup.

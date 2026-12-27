@@ -102,28 +102,36 @@
                             <Border DockPanel.Dock="Right" Padding="9,3" VerticalAlignment="Center" Background="{DynamicResource Selection}" CornerRadius="5">
                                 <TextBlock Text="Sample data" FontSize="12" Foreground="{DynamicResource Ink}" ToolTip="Fictional documents. Your place is saved on this computer."/>
                             </Border>
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel LastChildFill="False">
                                 <Button Style="{StaticResource Action}" Padding="0,4,8,4" Content="Companies" Click="CompaniesClick" Visibility="{DynamicResource Wide}"/>
                                 <Path Style="{StaticResource Icon}" Data="{StaticResource chevron_right}" Height="11" Width="11" Margin="0,0,9,0" Fill="{DynamicResource Subtle}" Visibility="{DynamicResource Wide}"/>
-                                <Button Style="{StaticResource Action}" Padding="0,4,8,4" Content="{Binding Company}" Click="OverviewClick"/>
+                                <Button x:Name="CompanyLink" Style="{StaticResource Action}" Padding="0,4,8,4" Click="OverviewClick" AutomationProperties.Name="{Binding Company}">
+                                    <TextBlock Text="{Binding Company}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                                </Button>
                                 <StackPanel Orientation="Horizontal" Visibility="{DynamicResource Wide}">
                                     <Path Style="{StaticResource Icon}" Data="{StaticResource chevron_right}" Width="11" Height="11"/>
                                     <TextBlock x:Name="Crumb" VerticalAlignment="Center" Margin="10,0" Foreground="{DynamicResource Subtle}"/>
                                 </StackPanel>
-                            </StackPanel>
+                            </DockPanel>
                         </DockPanel>
                         <DockPanel Margin="0,9,0,23">
-                            <Button DockPanel.Dock="Right" x:Name="Add" Style="{StaticResource Primary}" Click="BookmarkClick" IsEnabled="{Binding CanAct}" Visibility="{DynamicResource ShowBookmark}" VerticalAlignment="Center">
+                            <Button DockPanel.Dock="Right" x:Name="Add" Style="{StaticResource Primary}" Click="BookmarkClick" IsEnabled="{Binding CanAct}" Visibility="{DynamicResource ShowBookmark}" VerticalAlignment="Center" AutomationProperties.Name="{Binding BookmarkText}">
                                 <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource bookmark}" Width="17" Height="17"/><TextBlock Text="{Binding BookmarkText}" Margin="9,0,0,0"/></StackPanel>
                             </Button>
                             <TextBlock x:Name="TitleText" FontSize="32" FontFamily="Segoe UI Variable Display, Segoe UI" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
                         </DockPanel>
                         <StackPanel x:Name="Landing" Visibility="Collapsed">
                             <TextBlock x:Name="LandingTitle" Style="{StaticResource Heading}" Margin="0,0,0,12" Text="Resume project"/>
-                            <Button Style="{StaticResource Action}" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" Padding="14,18" HorizontalAlignment="Left" Click="OpenWorkspace">
+                            <Button x:Name="Resume" Style="{StaticResource Action}" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" Padding="14,18" HorizontalAlignment="Left" Click="OpenWorkspace">
+                                <AutomationProperties.Name>
+                                    <MultiBinding StringFormat="Open documents for {0}, {1}">
+                                        <Binding Path="Company"/>
+                                        <Binding Path="Project"/>
+                                    </MultiBinding>
+                                </AutomationProperties.Name>
                                 <StackPanel>
-                                    <TextBlock Text="{Binding Company}" Foreground="{DynamicResource Subtle}"/>
-                                    <TextBlock Text="{Binding Project}" FontWeight="SemiBold" Margin="0,5"/>
+                                    <TextBlock Text="{Binding Company}" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Project}" FontWeight="SemiBold" Margin="0,5" TextWrapping="Wrap"/>
                                     <TextBlock Text="Open documents" Foreground="{DynamicResource Accent}"/>
                                 </StackPanel>
                             </Button>
@@ -167,12 +175,13 @@
                         <StackPanel x:Name="Library">
                             <StackPanel x:Name="MainDocument">
                                 <TextBlock Style="{StaticResource Heading}" Text="Main document" Margin="0,0,0,11"/>
-                                <ItemsControl x:Name="MainList" ItemsSource="{Binding MainDocuments}">
+                                <ItemsControl x:Name="MainList" ItemsSource="{Binding MainDocuments}" AutomationProperties.Name="Main documents">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Border Style="{StaticResource CardBox}" Padding="13,15" Margin="0,0,0,8">
                                                 <DockPanel>
-                                                    <Button DockPanel.Dock="Right" Style="{StaticResource Action}" BorderBrush="{DynamicResource Line}" VerticalAlignment="Center" Click="MainPreview" AutomationProperties.Name="Preview main document">
+                                                    <Button DockPanel.Dock="Right" Style="{StaticResource Action}" BorderBrush="{DynamicResource Line}" VerticalAlignment="Center" Click="MainPreview"
+                                                        AutomationProperties.Name="{Binding Name, StringFormat='Preview {0}'}" ToolTip="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}}">
                                                         <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource eye}" Width="17" Height="17"/><TextBlock Text="Preview" Margin="8,0,0,0" Visibility="{DynamicResource Wide}"/></StackPanel>
                                                     </Button>
                                                     <ContentControl DockPanel.Dock="Left" Content="{Binding}" ContentTemplate="{StaticResource FileIcon}" Margin="0,0,13,0" VerticalAlignment="Center"/>
@@ -209,7 +218,7 @@
                                 <StackPanel>
                                     <Grid Margin="4,0" Height="41" TextElement.Foreground="{DynamicResource Subtle}" TextElement.FontSize="13">
                                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="{DynamicResource SourceSize}"/><ColumnDefinition Width="{DynamicResource DateSize}"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="Name" Margin="49,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Name" Margin="26,0,0,0" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="Source" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="2" Text="Modified" VerticalAlignment="Center"/>
                                     </Grid>
@@ -220,10 +229,8 @@
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
                                                 <Grid Margin="0,4" AutomationProperties.Name="{Binding Name}">
-                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition/><ColumnDefinition Width="{DynamicResource SourceSize}"/><ColumnDefinition Width="{DynamicResource DateSize}"/></Grid.ColumnDefinitions>
-                                                    <Border Width="17" Height="17" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource Subtle}" x:Name="Box">
-                                                        <Path Style="{StaticResource Icon}" Data="{StaticResource checkmark}" Fill="{DynamicResource OnAccent}" Width="12" Height="12" Visibility="Collapsed" x:Name="Tick"/>
-                                                    </Border>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="23"/><ColumnDefinition/><ColumnDefinition Width="{DynamicResource SourceSize}"/><ColumnDefinition Width="{DynamicResource DateSize}"/></Grid.ColumnDefinitions>
+                                                    <Border x:Name="SelectionBar" Width="3" Height="22" CornerRadius="2" Background="{DynamicResource Accent}" Visibility="Collapsed"/>
                                                     <DockPanel Grid.Column="1">
                                                         <ContentControl Content="{Binding}" ContentTemplate="{StaticResource FileIcon}" VerticalAlignment="Center" Margin="0,0,11,0"/>
                                                         <StackPanel VerticalAlignment="Center" Margin="0,0,6,0">
@@ -246,9 +253,7 @@
                                                 </Grid>
                                                 <DataTemplate.Triggers>
                                                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected}" Value="True">
-                                                        <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
-                                                        <Setter TargetName="Box" Property="Background" Value="{DynamicResource Accent}"/>
-                                                        <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                                        <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible"/>
                                                         <Setter TargetName="FileName" Property="FontWeight" Value="SemiBold"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding Source}" Value="Google Drive">
@@ -263,10 +268,10 @@
                                 </StackPanel>
                             </Border>
                             <WrapPanel Margin="0,16,0,0">
-                                <Button Style="{StaticResource Primary}" Click="PreviewClick" IsEnabled="{Binding CanAct}" x:Name="PreviewButton">
+                                <Button Style="{StaticResource Primary}" Click="PreviewClick" IsEnabled="{Binding CanAct}" x:Name="PreviewButton" AutomationProperties.Name="Preview">
                                     <StackPanel Orientation="Horizontal"><TextBlock Text="Preview" Margin="0,0,8,0"/><Path Style="{StaticResource Icon}" Data="{StaticResource arrow_right}" Width="17" Height="17"/></StackPanel>
                                 </Button>
-                                <Button Style="{StaticResource Action}" Click="BookmarkClick" IsEnabled="{Binding CanAct}" Visibility="{DynamicResource Narrow}" Margin="8,0,0,0">
+                                <Button x:Name="AddNarrow" Style="{StaticResource Action}" Click="BookmarkClick" IsEnabled="{Binding CanAct}" Visibility="{DynamicResource Narrow}" Margin="8,0,0,0" AutomationProperties.Name="{Binding BookmarkText}">
                                     <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource bookmark}" Width="17" Height="17"/><TextBlock Text="{Binding BookmarkText}" Margin="8,0,0,0"/></StackPanel>
                                 </Button>
                             </WrapPanel>

@@ -4,6 +4,8 @@ Dates use the GitHub publication time in UTC. Both published builds are Windows 
 
 ## Unreleased
 
+- Improved the visibility of the active company and distinguished selected files from bookmarks. Added accessible names for document and collection actions, plus a [native design review workflow](DESIGN.md#reviewing-the-workspace).
+
 - Added an isolated SQLite library and recovery tests for companies, projects and semester selections. The desktop preview continues to use fictional workspaces.
 - Added Ruff and .NET analyzer checks, automated Windows candidate packaging and SHA-256 generation. Documented maintainer review, maintenance and privacy checks for future local diagnostics.
 
