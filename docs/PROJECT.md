@@ -6,7 +6,7 @@ Page Forty Two helps an environmental consultant working in Microsoft Word find 
 
 ## Try the Windows shell
 
-Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after building. See the actual [wide](design/screenshots/workspace-1160.png) and [narrow](design/screenshots/workspace-440.png) layouts.
+Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after building. See the actual [wide](../design/screenshots/workspace-1160.png) and [narrow](../design/screenshots/workspace-440.png) layouts.
 
 1. Press Ctrl+K and type `peta`. Press Enter to select the matching file. Use Ctrl+F to filter the current list by name or source.
 2. Open a sample excerpt with **Preview**. Press Escape to return. Use **Add to collection** to bookmark a supporting document, then open **Collections**.
@@ -23,20 +23,7 @@ dotnet test desktop\PageFortyTwo.slnx -c Release --no-build
 .\desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe
 ```
 
-## Project guide
-
-| Question | Read |
-| --- | --- |
-| What will I see while working beside Word? | [Fluent workspace and screen references](DESIGN.md) |
-| How do projects, semester reports and revisions fit together? | [Domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) |
-| What runs locally and how do the parts interact? | [Windows architecture](ARCHITECTURE.md) |
-| Which facts can be reused across projects? | [Data model and revision rules](DATABASE.md) |
-| How does a printed value become reviewed evidence? | [Extraction and export](EXTRACTION.md) and [measured results](BENCHMARK.md) |
-| What happens next and what is installed? | [Roadmap and environment check](ROADMAP.md) |
-| How do we decide when work is ready? | [Development lifecycle](SDLC.md), [requirements](REQUIREMENTS.md) and [test plan](TESTING.md) |
-| What needs protection and how can I report a problem? | [Security and privacy](SECURITY.md) |
-| What shipped and why were design choices made? | [Changelog](CHANGELOG.md) and [architecture decisions](ARCHITECTURE.md#decisions) |
-| What rules apply during development? | [Project instructions](AGENTS.md) |
+See the [documentation index](README.md) for design, requirements and testing.
 
 ## Working beside Word
 
@@ -65,7 +52,7 @@ Prepare the *Hasil Pemantauan Kualitas Air Permukaan* section of one RKL-RPL rep
 3. Compare the preview with the source. Flag ambiguous rows and let the reviewer correct or exclude them. Keep the original extraction alongside corrections.
 4. Select reviewed rows and preview the exact Markdown. Export locally with a separate section for writing instructions and a source reference for each result.
 
-The [example export](examples/surface-water.md) uses invented measurements. It illustrates the intended reviewed output. The current reader only produces a draft.
+The [example export](../examples/surface-water.md) uses invented measurements. It illustrates the intended reviewed output. The current reader only produces a draft.
 
 ## Run the Python preview
 

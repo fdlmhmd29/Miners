@@ -17,7 +17,7 @@ Download the **win-x64 ZIP** from [Releases](https://github.com/fdlmhmd29/PageFo
 2. Bookmark a supporting file with **Add to collection**. Bookmarks last for this session.
 3. Switch to the AMDAL project in **Overview** to see three main documents. Switch back to recover the previous selection.
 
-The desktop preview works offline with fictional documents. It stores selections and search text in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. Use sample queries only. Connecting folders, checking a live Word report and exporting reviewed evidence are [planned](ROADMAP.md).
+The desktop preview works offline with fictional documents. It stores selections and search text in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. Use sample queries only. Connecting folders, checking a live Word report and exporting reviewed evidence are [planned](docs/ROADMAP.md).
 
 ## Try the lab reader
 
@@ -38,7 +38,7 @@ Compare [the fictional PDF](examples/river-water-demo.pdf) with `private/demo.md
 | TSS | `0 mg/L` | Zero is a measured value. |
 | Suhu | Blank | The draft shows `[kosong]` and keeps the printed unit. |
 
-**Check every result against the original.** The [benchmark](BENCHMARK.md) found three unit mismatches even on the form used to develop the reader. Scanned forms and unfamiliar layouts need manual review. The draft cannot determine regulatory compliance.
+**Check every result against the original.** The [benchmark](docs/BENCHMARK.md) found three unit mismatches even on the form used to develop the reader. Scanned forms and unfamiliar layouts need manual review. The draft cannot determine regulatory compliance.
 
 ## Build and contribute
 
@@ -48,11 +48,11 @@ With the .NET 10 SDK on Windows, run the desktop project from the repository roo
 dotnet run --project desktop/PageFortyTwo -c Release
 ```
 
-See [Contributing](CONTRIBUTING.md) for both test suites and how to report extraction errors safely. Use fictional inputs in public discussions. Never upload client reports, messages or workspace files.
+See [Contributing](docs/CONTRIBUTING.md) for both test suites and how to report extraction errors safely. Use fictional inputs in public discussions. Never upload client reports, messages or workspace files.
 
-The [project guide](PROJECT.md) covers the workflow. The [domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) explain how projects, reports and evidence fit together. The [example Markdown export](examples/surface-water.md) illustrates a future reviewed output using a separate fictional case.
+Start with the [documentation index](docs/README.md) or the [project walkthrough](docs/PROJECT.md). The [domain model](docs/DOMAIN.md) and [English–Indonesian glossary](docs/GLOSSARY.md) explain how projects, reports and evidence fit together. The [example Markdown export](examples/surface-water.md) illustrates a future reviewed output using a separate fictional case.
 
-See [what changed](CHANGELOG.md), [how features are developed](SDLC.md) and [how to report a vulnerability privately](SECURITY.md).
+See [what changed](docs/CHANGELOG.md), [how features are developed](docs/SDLC.md) and [how to report a vulnerability privately](docs/SECURITY.md).
 
 ## License
 

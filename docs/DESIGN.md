@@ -1,8 +1,8 @@
 # Working alongside Microsoft Word
 
-The [current Windows workspace](design/screenshots/workspace-1160.png) shows the Page Forty Two identity. The [original Fluent mockup](design/mockups/fluent/project-workspace.png) and earlier concepts retain the original Miners name as design history. Screen text, counts, dates and sample companies in the images are illustrative. The interface uses English. Document content, measurements and writing instructions retain their original language.
+The [current Windows workspace](../design/screenshots/workspace-1160.png) shows the Page Forty Two identity. The [original Fluent mockup](../design/mockups/fluent/project-workspace.png) and earlier concepts retain the original Miners name as design history. Screen text, counts, dates and sample companies in the images are illustrative. The interface uses English. Document content, measurements and writing instructions retain their original language.
 
-![Page Forty Two in Windows with Documents selected, a main Word file and a list of supporting files](design/screenshots/workspace-1160.png)
+![Page Forty Two in Windows with Documents selected, a main Word file and a list of supporting files](../design/screenshots/workspace-1160.png)
 
 ## Planned workflow
 
@@ -42,13 +42,13 @@ These references preserve layout and interaction ideas. Use the Fluent reference
 
 | Concept | What to keep |
 | --- | --- |
-| [Home](design/mockups/concepts/01-home.png) | Resume work and switch companies quickly. |
-| [Project workspace](design/mockups/concepts/02-project-workspace.png) | Separate main and supporting documents. |
-| [Document Review](design/mockups/concepts/03-document-review.png) | Compare extracted data with the original. |
-| [Document Check](design/mockups/concepts/04-document-check.png) | Investigate differences in context. |
-| [Company Overview](design/mockups/concepts/05-company-overview.png) | Find projects and reusable company information. |
-| [Master Data](design/mockups/concepts/06-master-data.png) | Verify recurring facts and track their sources. |
-| [Collections](design/mockups/concepts/07-collections.png) | Gather related evidence for a section. |
-| [Context Builder](design/mockups/concepts/08-context-builder.png) | Control the content handed to an external AI. |
-| [Inbox](design/mockups/concepts/09-inbox.png) | Assign downloads, email, WhatsApp excerpts and screenshots. |
-| [Template Library](design/mockups/concepts/10-template-library.png) | Start a blank report, section or table from a reusable template. |
+| [Home](../design/mockups/concepts/01-home.png) | Resume work and switch companies quickly. |
+| [Project workspace](../design/mockups/concepts/02-project-workspace.png) | Separate main and supporting documents. |
+| [Document Review](../design/mockups/concepts/03-document-review.png) | Compare extracted data with the original. |
+| [Document Check](../design/mockups/concepts/04-document-check.png) | Investigate differences in context. |
+| [Company Overview](../design/mockups/concepts/05-company-overview.png) | Find projects and reusable company information. |
+| [Master Data](../design/mockups/concepts/06-master-data.png) | Verify recurring facts and track their sources. |
+| [Collections](../design/mockups/concepts/07-collections.png) | Gather related evidence for a section. |
+| [Context Builder](../design/mockups/concepts/08-context-builder.png) | Control the content handed to an external AI. |
+| [Inbox](../design/mockups/concepts/09-inbox.png) | Assign downloads, email, WhatsApp excerpts and screenshots. |
+| [Template Library](../design/mockups/concepts/10-template-library.png) | Start a blank report, section or table from a reusable template. |

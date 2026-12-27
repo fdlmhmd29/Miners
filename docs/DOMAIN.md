@@ -68,6 +68,6 @@ The [identity decision](ADR/0002-workspace-identity.md) covers the first storage
 
 ## Where the preview falls short
 
-[SampleData.cs](desktop/PageFortyTwo/SampleData.cs) puts a semester in a project name and offers that project two periods. [Workspace.cs](desktop/PageFortyTwo/Workspace.cs) returns the same project documents regardless of period. The preview also remembers a site and can fall back to the first available selection. Those behaviors are unsuitable for real reports.
+[SampleData.cs](../desktop/PageFortyTwo/SampleData.cs) puts a semester in a project name and offers that project two periods. [Workspace.cs](../desktop/PageFortyTwo/Workspace.cs) returns the same project documents regardless of period. The preview also remembers a site and can fall back to the first available selection. Those behaviors are unsuitable for real reports.
 
 **Phase 3A** covers company and project identity, archive and restore, and active reporting periods. No site picker is needed for project creation. **Phase 3C** assigns actual documents to their roles and periods. Evidence review and cross-period export come later. See [requirements](REQUIREMENTS.md) and [consultant checks](TESTING.md).
