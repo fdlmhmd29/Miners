@@ -45,7 +45,7 @@ For example, workspace management identifies the active project and semester. Do
 
 ## Proposed rules for implementation
 
-Use the [identity proposal](ADR/0002-workspace-identity.md) to evaluate these rules before choosing the schema. In the table, the owner is the record that must keep its rules consistent in one operation.
+The [identity decision](ADR/0002-workspace-identity.md) covers the first storage implementation. In the table, the owner is the record that must keep its rules consistent in one operation.
 
 | Owner | Consultant action | Required outcome or refusal |
 | --- | --- | --- |

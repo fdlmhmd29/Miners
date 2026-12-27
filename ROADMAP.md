@@ -34,6 +34,8 @@ Checked on 26 December 2026 in the project workspace. This snapshot records what
 
 Phase 2.5 adds [pull request checks and Windows packaging](CONTRIBUTING.md), [maintenance](SDLC.md#maintenance) and [diagnostics requirements](SECURITY.md#local-diagnostics-requirements). Check that main requires both jobs, security scans are active and a clean Windows candidate matches its checksum. Publication remains manual. The next application milestone is Phase 3A.
 
+The first part of 3A is [SQLite storage review](DATABASE.md#phase-3a-storage-review). The WPF preview still uses the sample workspace. Desktop integration, backup controls and consultant acceptance follow storage review.
+
 | Phase | Work | How to verify it |
 | --- | --- | --- |
 | 0 | Consolidate scope, design references, architecture, data, extraction and environment findings. | Check local links, compare all 11 PNGs with their originals and run the existing tests. |
