@@ -35,7 +35,8 @@
                 </Viewbox>
                 <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="20" FontWeight="SemiBold" Margin="9,0" VerticalAlignment="Center"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="7,0" WindowChrome.IsHitTestVisibleInChrome="True" Visibility="{DynamicResource Narrow}">
+            <TextBlock x:Name="LocalTitle" Text="Page Forty Two" FontWeight="SemiBold" FontSize="18" Margin="16,0,142,0" VerticalAlignment="Center" Visibility="{DynamicResource Narrow}"/>
+            <StackPanel x:Name="SampleMenu" Orientation="Horizontal" HorizontalAlignment="Left" Margin="7,0" WindowChrome.IsHitTestVisibleInChrome="True" Visibility="{DynamicResource Narrow}">
                 <Button Style="{StaticResource SmallButton}" Click="MenuClick" ToolTip="Toggle navigation" AutomationProperties.Name="Toggle navigation" ><Path Style="{StaticResource Icon}" Data="{StaticResource navigation}" Width="17" Height="17"/></Button>
             </StackPanel>
             <Grid x:Name="SearchArea" MaxWidth="485" Margin="210,0,175,0" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
@@ -61,7 +62,8 @@
                 <Button x:Name="Caption2" Click="CaptionClick" AutomationProperties.Name="Close" ToolTip="Close" Width="45" Height="38" Style="{StaticResource Action}" FontFamily="Segoe Fluent Icons" FontSize="10" Content="&#xE8BB;"/>
             </StackPanel>
         </Grid>
-        <Grid Grid.Row="1">
+        <local:LocalWorkspace x:Name="Local" Grid.Row="1" />
+        <Grid Grid.Row="1" x:Name="Sample" Visibility="Collapsed">
             <Grid.ColumnDefinitions><ColumnDefinition x:Name="Rail" Width="220"/><ColumnDefinition/></Grid.ColumnDefinitions>
             <Border Grid.ColumnSpan="2" x:Name="Scrim" Panel.ZIndex="2" Background="#33000000" Visibility="Collapsed" MouseDown="CloseMenu"/>
             <DockPanel x:Name="Sidebar" Panel.ZIndex="3" Margin="6,0,7,10" KeyboardNavigation.DirectionalNavigation="Cycle" RadioButton.Click="NavClicked">
@@ -99,9 +101,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                     <StackPanel x:Name="Body" Margin="32,24">
                         <DockPanel>
-                            <Border DockPanel.Dock="Right" Padding="9,3" VerticalAlignment="Center" Background="{DynamicResource Selection}" CornerRadius="5">
-                                <TextBlock Text="Sample data" FontSize="12" Foreground="{DynamicResource Ink}" ToolTip="Fictional documents. Your place is saved on this computer."/>
-                            </Border>
+                            <Button DockPanel.Dock="Right" x:Name="ExitSample" Style="{StaticResource Action}" Background="{DynamicResource Selection}" Click="LeaveSample" Content="Exit sample" ToolTip="Return to the local workspace"/>
                             <DockPanel LastChildFill="False">
                                 <Button Style="{StaticResource Action}" Padding="0,4,8,4" Content="Companies" Click="CompaniesClick" Visibility="{DynamicResource Wide}"/>
                                 <Path Style="{StaticResource Icon}" Data="{StaticResource chevron_right}" Height="11" Width="11" Margin="0,0,9,0" Fill="{DynamicResource Subtle}" Visibility="{DynamicResource Wide}"/>

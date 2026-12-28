@@ -1,8 +1,8 @@
 # Windows application architecture
 
-The [Windows solution](../desktop/PageFortyTwo.slnx) contains a WPF desktop project, a separate [SQLite library](../desktop/PageFortyTwo.Storage/WorkspaceDatabase.cs) and xUnit tests. Only the test project references the library during storage review. The [workspace view model](../desktop/PageFortyTwo/Workspace.cs) holds fictional documents in memory, and the [workspace store](../desktop/PageFortyTwo/WorkspaceStore.cs) saves the active company, project, site, period, filters and selection per project to `workspace.json` under local application data. The [Python reader](../water.py) runs independently. The worker protocol and Word integration remain planned.
+The [Windows solution](../desktop/PageFortyTwo.slnx) contains a WPF desktop project, a separate [SQLite library](../desktop/PageFortyTwo.Storage/WorkspaceDatabase.cs) and xUnit tests. The [local workspace](../desktop/PageFortyTwo/LocalWorkspace.xaml.cs) opens a selected database and stores its full path in `%LOCALAPPDATA%\PageFortyTwo\workspace.local-path`. Restoring creates and opens a verified copy. The document demo loads only on request. The [workspace view model](../desktop/PageFortyTwo/Workspace.cs) holds fictional documents in memory, and the [workspace store](../desktop/PageFortyTwo/WorkspaceStore.cs) saves the active company, project, site, period, filters and selection per project to `workspace.json` under local application data. The [Python reader](../water.py) runs independently. The worker protocol and Word integration remain planned.
 
-Page Forty Two saves settings in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. If that file is missing, it reads the previous `%LOCALAPPDATA%\Miners\workspace.json` when available. It leaves the old file unchanged.
+The sample saves settings in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. If that file is missing, it reads the previous `%LOCALAPPDATA%\Miners\workspace.json` when available. It leaves the old file unchanged.
 
 ## Decisions
 
@@ -22,7 +22,7 @@ Keep a single UI framework. Use individual Win32 or Windows App SDK features onl
 
 ## Proposed implementation boundaries
 
-The desktop executable uses built-in WPF controls and locally bundled [Microsoft Fluent icon paths](../desktop/PageFortyTwo/Icons.xaml) with the [MIT license](../desktop/PageFortyTwo/Fluent-Icons-LICENSE.txt). The test dependencies stay in the test project. Evaluate CommunityToolkit.Mvvm for repeated view-model code and Microsoft.Data.Sqlite for database access when those features are needed.
+The desktop executable uses built-in WPF controls and locally bundled [Microsoft Fluent icon paths](../desktop/PageFortyTwo/Icons.xaml) with the [MIT license](../desktop/PageFortyTwo/Fluent-Icons-LICENSE.txt). The test dependencies stay in the test project. The Windows package includes Microsoft.Data.Sqlite and its [SQLite dependencies and notices](../desktop/PageFortyTwo/SQLite-NOTICES.txt).
 
 1. The desktop app registers one or more local folders. Keep originals in place. Show unavailable files without attempting a background download. OneDrive and Google Drive enter through locally available files. A browser download can be assigned through Inbox.
 2. The app identifies a revision from file contents and requests a specific page or range. A proposed first transport is UTF-8 JSON Lines over standard input and output. Include a protocol version, request ID, revision digest and selection. Keep diagnostics on standard error and exclude client content from routine logs.

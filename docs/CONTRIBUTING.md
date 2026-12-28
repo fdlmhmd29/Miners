@@ -33,7 +33,7 @@ On Linux, use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for t
 
 ## Build a Windows candidate
 
-From a clean checkout, run `pwsh -NoProfile -File scripts/package.ps1` using PowerShell 7 and the .NET 10 SDK. The script publishes into a new `dist/<commit>/` directory, checks the eight expected files, links the source in START-HERE.txt to the commit and writes the ZIP and SHA256SUMS.txt. For another build of the same commit, use a fresh checkout. A failed build can leave partial output. Use only a successful build.
+From a clean checkout, run `pwsh -NoProfile -File scripts/package.ps1` using PowerShell 7 and the .NET 10 SDK. The script publishes into a new `dist/<commit>/` directory, checks the 15 expected files, links the source in START-HERE.txt to the commit and writes the ZIP and SHA256SUMS.txt. For another build of the same commit, use a fresh checkout. A failed build can leave partial output. Use only a successful build.
 
 The Windows job exercises packaging on pull requests. Successful Windows builds on main keep the candidate for 14 days. Download the artifact from the matching [Checks run](https://github.com/fdlmhmd29/PageFortyTwo/actions/workflows/checks.yml), extract the outer artifact and compare the inner ZIP with SHA256SUMS.txt using `Get-FileHash`. A maintainer completes the [release checks](TESTING.md#release-checks) and publishes manually.
 

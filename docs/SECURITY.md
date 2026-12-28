@@ -12,8 +12,10 @@ The maintainer should acknowledge the report privately, identify affected versio
 
 Use the [most recent preview](https://github.com/fdlmhmd29/PageFortyTwo/releases) for reproduction when safe. Include the original affected version. The project has no long-term support schedule.
 
-- The Windows preview uses fictional documents. It stores search text, filters, names and selections in plain JSON at `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. It can read the older `%LOCALAPPDATA%\Miners\workspace.json` on first launch. Keep real details out of sample searches.
-- Missing or unreadable settings can result in a fresh state. The preview may retry failed saves without warning. Keep settings disposable. It has no tested database backup or recovery facility.
+- The sample workspace uses fictional documents. It stores search text, filters, names and selections in plain JSON at `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. It can read the older `%LOCALAPPDATA%\Miners\workspace.json` on first launch. Keep real details out of sample searches.
+- Missing or unreadable sample settings can result in a fresh state. The demo may retry failed saves without warning. Keep sample settings disposable.
+- The source build stores local names, reporting periods and selections in an unencrypted SQLite file. The full path is plain text in `%LOCALAPPDATA%\PageFortyTwo\workspace.local-path`. Closing the app and removing that pointer stops automatic reopening. Keep databases and backups in private, unsynced folders. Use fictional names only. The app cannot detect every synced folder.
+- **Back up** and **Restore backup** require new destinations. Restore opens a separate copy. If the last workspace fails verification, preserve it and open a known-good file or restore a backup. No automatic upgrade runs.
 - The [standalone reader](../water.py) opens a PDF and writes an unverified Markdown file to the requested path. A draft can contain sample identifiers, results and a source digest. Keep inputs and outputs in a private local folder. Cloud sync software may copy files even when the app works offline.
 - The Windows ZIP is unsigned. Check its hash against the published checksum to detect a mismatch. A checksum alone does not establish publisher identity.
 

@@ -45,11 +45,31 @@ public partial class MainWindow : Window
         }
         ApplyDensity();
         LayoutShell(Width);
+        Local.SampleRequested += EnterSample;
+        Closed += (_, _) => Local.CloseDatabase();
+        Local.Start(store.LocalPathFile);
+    }
+
+    void EnterSample(object? sender, EventArgs e)
+    {
+        Local.Visibility = Visibility.Collapsed;
+        Sample.Visibility = SearchArea.Visibility = Visibility.Visible;
+        LayoutShell(ActualWidth);
+        if (workspace != null) return;
         state = this.store.Load();
         company = companies.FirstOrDefault(c => c.Name == state.Company) ?? companies[0];
         project = company.Projects.FirstOrDefault(p => p.Name == state.Project) ?? company.Projects[0];
         SwitchWorkspace();
         Documents.IsChecked = true;
+    }
+
+    void LeaveSample(object sender, RoutedEventArgs e)
+    {
+        Suggestions.IsOpen = false;
+        Sample.Visibility = SearchArea.Visibility = Visibility.Collapsed;
+        Local.Visibility = Visibility.Visible;
+        LayoutShell(ActualWidth);
+        Local.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
     }
 
     ProjectState StoredState() =>
@@ -305,6 +325,7 @@ public partial class MainWindow : Window
 
     void HandleKey(object sender, KeyEventArgs e)
     {
+        if (Sample.Visibility != Visibility.Visible) return;
         if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.K)
         {
             Search.Focus();
@@ -364,6 +385,10 @@ public partial class MainWindow : Window
         narrow = width < 740;
         var labels = expanded ?? width >= 960;
         wide = !narrow && (!labels || width >= 900);
+        var sample = Sample.Visibility == Visibility.Visible;
+        LocalTitle.Visibility = Show(!sample && !wide);
+        SearchArea.Visibility = Show(sample);
+        SampleMenu.Visibility = Show(sample && !wide);
         Scrim.Visibility = Show(narrow && labels);
         ContentPanel.IsEnabled = !(narrow && labels);
         Sidebar.Visibility = Show(!narrow || labels);

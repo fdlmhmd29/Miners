@@ -16,7 +16,9 @@ if ($LASTEXITCODE) { throw 'Windows publish failed.' }
 
 $expected = @(
     'PageFortyTwo.exe', 'PageFortyTwo.dll', 'PageFortyTwo.deps.json', 'PageFortyTwo.runtimeconfig.json',
-    'START-HERE.txt', 'LICENSE.txt', 'DotNet-AppHost-LICENSE.txt', 'Fluent-Icons-LICENSE.txt'
+    'START-HERE.txt', 'LICENSE.txt', 'DotNet-AppHost-LICENSE.txt', 'Fluent-Icons-LICENSE.txt',
+    'PageFortyTwo.Storage.dll', 'Microsoft.Data.Sqlite.dll', 'SQLite-NOTICES.txt',
+    'SQLitePCLRaw.batteries_v2.dll', 'SQLitePCLRaw.core.dll', 'SQLitePCLRaw.provider.e_sqlite3.dll', 'e_sqlite3.dll'
 )
 if (Compare-Object $expected (Get-ChildItem $publish -Force).Name -CaseSensitive) {
     throw 'Unexpected or missing files in the publish directory.'

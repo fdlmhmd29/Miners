@@ -2,18 +2,30 @@
 
 Page Forty Two helps an environmental consultant working in Microsoft Word find supporting evidence, check figures against originals and prepare a Markdown file for an external AI. The consultant decides what leaves the computer. Core work stays offline.
 
-**Current state**. The Windows desktop shell runs with fictional data and remembers the workspace place between launches. The separate Python command-line prototype previews one kind of digital river-water table. Real documents, Word integration, extraction and export are still outside the desktop shell.
+**Current state**. The Windows source build organizes fictional companies, projects and semesters in SQLite. A separate demo shows document navigation. The separate Python command-line prototype previews one kind of digital river-water table. Real documents, Word integration, extraction and export are still outside the desktop shell.
 
 ## Try the Windows shell
 
-Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after building. See the actual [wide](../design/screenshots/workspace-1160.png) and [narrow](../design/screenshots/workspace-440.png) layouts.
+Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after building. The source build starts on [Local workspace](../design/screenshots/local-start.png). Use fictional records only.
+
+1. Choose **Create workspace** and a new `.sqlite` file in a private, unsynced local folder. Use **Open workspace** for an existing file.
+2. Under **Companies**, choose **+ New** and save PT Contoh. Under **Projects**, create Pelaksanaan RKL-RPL and check **Report by semester**. Leave it unchecked for RINTEK.
+3. Enter 2026, choose I and press **Open**. Repeat for II. Pick Semester I 2026 from the existing semesters. Restart to check the last opened project and semester.
+4. Rename a project. Archive it, check **Archived** to list archived projects, select it and choose **Restore project**. Clear the filter and select it again. The same steps work for companies.
+5. Choose **Back up** and a new file. **Restore backup** asks for the backup and a new destination, then opens the restored copy. Check its filename and selection. To return to the original, use **Open workspace**.
+
+The app stores the last workspace path in `%LOCALAPPDATA%\PageFortyTwo\workspace.local-path`. If a file is missing or fails verification, locate a valid workspace or restore a backup. The path, workspace and backups are unencrypted.
+
+### Explore the sample documents
+
+Choose **View sample**. Use **Exit sample** to return to your local workspace. See the sample [wide](../design/screenshots/workspace-1160.png) and [narrow](../design/screenshots/workspace-440.png) layouts.
 
 1. Press Ctrl+K and type `peta`. Press Enter to select the matching file. Use Ctrl+F to filter the current list by name or source.
 2. Open a sample excerpt with **Preview**. Press Escape to return. Use **Add to collection** to bookmark a supporting document, then open **Collections**.
 3. Switch company or project through **Companies** or **Overview**. Each sample project remembers its filters and selection. Where offered, site and period controls save preferences only. They do not change the report or filter documents. AMDAL shows several main documents.
 4. Resize the window beside Word. The navigation collapses as space gets tighter. In Settings, try compact rows. Bookmarks and compact rows last for the session only.
 
-The file names and provider labels are fictional. No Word documents, local folders or cloud accounts are accessed. Unavailable features in the navigation are disabled.
+The file names and provider labels are fictional. The sample never opens Word documents, scans project folders or connects to cloud accounts. Unavailable features in the navigation are disabled.
 
 From the project directory in PowerShell, use the .NET 10 SDK to build and test. If using a workspace-local SDK, substitute `.\.tools\dotnet\dotnet.exe` for `dotnet`. An initial test restore needs access to NuGet.
 

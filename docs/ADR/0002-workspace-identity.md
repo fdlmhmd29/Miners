@@ -1,6 +1,6 @@
 # 0002. Identify workspaces independently of their display names
 
-**Implemented for storage review in Phase 3A.** The desktop preview still uses sample settings. Consultant acceptance is pending.
+**Implemented in the Phase 3A local workspace.** Sample settings remain separate. Consultant acceptance is pending.
 
 ## Context
 
@@ -18,4 +18,4 @@ Continuing with name keys would couple identity to edits. Folder paths also chan
 
 ## Decision test
 
-Automated checks **D4** and **D5** in the [test plan](../TESTING.md) exercise repeated names, archive and restore, stale selections, backup and a simulated interrupted schema change. Run **UAT-03** and **UAT-04** once the UI and upgrade path are available. The preview's search history must never create real companies or links automatically.
+Automated checks **D1**, **D4** and **D5** in the [test plan](../TESTING.md) exercise repeated names, archive and restore, stale selections, backup and a simulated interrupted schema change. Run **UAT-03** and **UAT-04** with fictional records. Revisit the interrupted upgrade step once a migration exists. The preview's search history must never create real companies or links automatically.

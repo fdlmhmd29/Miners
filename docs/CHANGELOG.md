@@ -4,9 +4,11 @@ Dates use the GitHub publication time in UTC. Both published builds are Windows 
 
 ## Unreleased
 
+- Added local Windows workspaces with company and project creation, renaming, archiving and restoration. One Pelaksanaan RKL-RPL project remembers its semesters. Backups restore to a new file. Use fictional records only. Choose **View sample** for the existing document demo.
+
 - Improved the visibility of the active company and distinguished selected files from bookmarks. Added accessible names for document and collection actions, plus a [native design review workflow](DESIGN.md#reviewing-the-workspace).
 
-- Added an isolated SQLite library and recovery tests for companies, projects and semester selections. The desktop preview continues to use fictional workspaces.
+- Added an isolated SQLite library and recovery tests for companies, projects and semester selections. The Windows package includes the SQLite runtime and notices.
 - Added Ruff and .NET analyzer checks, automated Windows candidate packaging and SHA-256 generation. Documented maintainer review, maintenance and privacy checks for future local diagnostics.
 
 - Added a [domain model](DOMAIN.md) and [English–Indonesian glossary](GLOSSARY.md) for company-wide projects, semester reports and evidence reuse. Updated the planned acceptance checks.

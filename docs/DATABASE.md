@@ -4,14 +4,14 @@ The [domain model](DOMAIN.md) defines the business rules and the [glossary](GLOS
 
 ## Phase 3A storage review
 
-[WorkspaceDatabase](../desktop/PageFortyTwo.Storage/WorkspaceDatabase.cs) implements schema version 1 for companies, projects, semesters and their selection. Only the tests use it. The caller provides a private local file in an existing directory. Files and backups are unencrypted. Use invented records and keep them outside source control and sync folders. No sample JSON is read or imported.
+[WorkspaceDatabase](../desktop/PageFortyTwo.Storage/WorkspaceDatabase.cs) implements schema version 1 for companies, projects, semesters and their selection. The [desktop workspace](../desktop/PageFortyTwo/LocalWorkspace.xaml) asks for a private local file in an existing directory. Files and backups are unencrypted. Use invented records and keep them outside source control and sync folders. No sample JSON is read or imported.
 
 - Create reserves a new path. Open requires a recognized existing file. Unsupported versions, incomplete tables and broken foreign keys stop opening. No automatic upgrades run.
 - A project explicitly uses semesters or has no period. Opening a semester selects it in the same transaction. Selecting a periodic project again resumes its last valid semester. With no previous choice, explicitly open a semester. Each project preserves its own choice.
 - Archiving removes the affected active selection. Restoring the company preserves each project's archive state. Selecting a restored project requires an explicit action.
-- Backup creates and checks a temporary copy before moving it to a new destination. Restore reads a backup in read-only mode and creates another checked copy at a separate path. Open and inspect that copy before switching. Failures propagate to the caller.
+- Backup creates and checks a temporary copy before moving it to a new destination. Restore reads a backup in read-only mode and creates another checked copy at a separate path. The desktop opens that copy and asks the user to check its selection. Failures appear in the workspace.
 
-Run the storage checks with `dotnet test desktop/PageFortyTwo.slnx -c Release --filter FullyQualifiedName~WorkspaceDatabaseTests`. See [D4 and D5](TESTING.md#automated-checks). Before integrating with WPF, review the new runtime files and license notices in the packaging allowlist.
+Run the storage checks with `dotnet test desktop/PageFortyTwo.slnx -c Release --filter FullyQualifiedName~WorkspaceDatabaseTests`. See [D4 and D5](TESTING.md#automated-checks). The [package script](../scripts/package.ps1) checks the runtime files and license notices.
 
 ## Ownership and reuse
 

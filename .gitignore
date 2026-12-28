@@ -20,3 +20,5 @@ __pycache__/
 *.sqlite3-*
 *.db
 *.db-*
+*.local-path
+*.local-path.*
