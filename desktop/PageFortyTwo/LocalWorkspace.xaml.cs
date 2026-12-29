@@ -24,7 +24,11 @@ public partial class LocalWorkspace : UserControl
     bool CompanyArchive => ArchivedCompanies.IsChecked == true;
     bool ProjectArchive => ArchivedProjects.IsChecked == true;
     static Visibility Show(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
-    sealed record PeriodChoice(Guid Id, string Label);
+    sealed record PeriodChoice(Guid Id, string Label)
+    {
+        // UI Automation reads the item's text even when the combo box is collapsed.
+        public override string ToString() => Label;
+    }
 
     public LocalWorkspace()
     {

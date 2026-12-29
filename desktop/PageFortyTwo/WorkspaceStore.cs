@@ -32,6 +32,14 @@ public sealed class WorkspaceStore
 
     public WorkspaceStore() : this(DefaultPath, Path.Combine(LocalData, "Miners", "workspace.json")) { }
 
+    internal bool IsReview { get; private init; }
+
+    // An isolated review must never read the user's current or legacy settings.
+    internal static WorkspaceStore ForLaunch(string? reviewId) =>
+        reviewId == null ? new WorkspaceStore() :
+        new WorkspaceStore(Path.Combine(Path.GetTempPath(),
+            $"PageFortyTwo-{Guid.ParseExact(reviewId, "N"):N}", "workspace.json")) { IsReview = true };
+
     public WorkspaceStore(string path, string? previousPath = null)
     {
         file = path;

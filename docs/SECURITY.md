@@ -19,6 +19,12 @@ Use the [most recent preview](https://github.com/fdlmhmd29/PageFortyTwo/releases
 - The [standalone reader](../water.py) opens a PDF and writes an unverified Markdown file to the requested path. A draft can contain sample identifiers, results and a source digest. Keep inputs and outputs in a private local folder. Cloud sync software may copy files even when the app works offline.
 - The Windows ZIP is unsigned. Check its hash against the published checksum to detect a mismatch. A checksum alone does not establish publisher identity.
 
+## Temporary workflow review
+
+The [FlaUI runner](TESTING.md#packaged-workflow) executes a Windows ZIP from the current build. It launches the app with a per-run `PAGEFORTYTWO_REVIEW_ID` and keeps the workspace, sample settings and last path in a temporary folder. The ID must be a GUID in 32-digit format. Review settings skip normal and legacy profile files. The runner verifies the temporary title before interacting with the window. The runner removes its own folder after the app exits. An interruption can leave files in the temporary directory.
+
+This profile separates settings. It cannot restrict Windows file access or prevent a reviewer from opening a real file. Run trusted builds with fictional inputs only. Keep Accessibility Insights reports and screenshots private.
+
 ## Risks to check before real use
 
 These are design requirements for upcoming work. Each check uses fictional data.

@@ -22,7 +22,7 @@ Keep a single UI framework. Use individual Win32 or Windows App SDK features onl
 
 ## Proposed implementation boundaries
 
-The desktop executable uses built-in WPF controls and locally bundled [Microsoft Fluent icon paths](../desktop/PageFortyTwo/Icons.xaml) with the [MIT license](../desktop/PageFortyTwo/Fluent-Icons-LICENSE.txt). The test dependencies stay in the test project. The Windows package includes Microsoft.Data.Sqlite and its [SQLite dependencies and notices](../desktop/PageFortyTwo/SQLite-NOTICES.txt).
+The desktop executable uses built-in WPF controls and locally bundled [Microsoft Fluent icon paths](../desktop/PageFortyTwo/Icons.xaml) with the [MIT license](../desktop/PageFortyTwo/Fluent-Icons-LICENSE.txt). xUnit and FlaUI stay in their respective test and workflow projects. The Windows package includes Microsoft.Data.Sqlite and its [SQLite dependencies and notices](../desktop/PageFortyTwo/SQLite-NOTICES.txt).
 
 1. The desktop app registers one or more local folders. Keep originals in place. Show unavailable files without attempting a background download. OneDrive and Google Drive enter through locally available files. A browser download can be assigned through Inbox.
 2. The app identifies a revision from file contents and requests a specific page or range. A proposed first transport is UTF-8 JSON Lines over standard input and output. Include a protocol version, request ID, revision digest and selection. Keep diagnostics on standard error and exclude client content from routine logs.

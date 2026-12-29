@@ -6,6 +6,18 @@ namespace PageFortyTwo.Tests;
 public class WorkspaceStoreTests
 {
     [Fact]
+    public void ReviewProfileCannotRedirectOrFallBackToUserSettings()
+    {
+        var id = Guid.NewGuid().ToString("N");
+        var review = WorkspaceStore.ForLaunch(id);
+        Assert.True(review.IsReview);
+        Assert.False(WorkspaceStore.ForLaunch(null).IsReview);
+        Assert.Equal(Path.Combine(Path.GetTempPath(), $"PageFortyTwo-{id}", "workspace.local-path"), review.LocalPathFile);
+        Assert.Equal(new WorkspaceStore().LocalPathFile, WorkspaceStore.ForLaunch(null).LocalPathFile);
+        Assert.Throws<FormatException>(() => WorkspaceStore.ForLaunch("../real"));
+    }
+
+    [Fact]
     public void FirstLaunchReadsOldWorkspaceAndSavesOnlyToNewFile()
     {
         var folder = Directory.CreateTempSubdirectory("pagefortytwo-");

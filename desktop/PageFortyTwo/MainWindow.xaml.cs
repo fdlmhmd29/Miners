@@ -27,12 +27,16 @@ public partial class MainWindow : Window
     bool syncing;
     RadioButton[] Pages => [Home, Companies, Overview, Documents, Collections, Settings];
 
-    public MainWindow() : this(new WorkspaceStore()) { }
+    public MainWindow() : this(WorkspaceStore.ForLaunch(Environment.GetEnvironmentVariable("PAGEFORTYTWO_REVIEW_ID"))) { }
 
     public MainWindow(WorkspaceStore store)
     {
         this.store = store;
         InitializeComponent();
+        if (store.IsReview)
+        {
+            Title = LocalTitle.Text = "Temporary review";
+        }
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         if (SystemParameters.HighContrast)
