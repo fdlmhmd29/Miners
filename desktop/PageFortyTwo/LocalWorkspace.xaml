@@ -39,7 +39,7 @@
                             <StackPanel>
                                 <DockPanel>
                                     <Button x:Name="NewCompany" DockPanel.Dock="Right" Style="{DynamicResource Action}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Content="+ New" AutomationProperties.Name="New company" Click="BeginEdit"/>
-                                    <CheckBox x:Name="ArchivedCompanies" DockPanel.Dock="Right" Content="Archived" VerticalAlignment="Center" AutomationProperties.Name="Show archived companies" Click="ChangeFilter"/>
+                                    <CheckBox x:Name="ArchivedCompanies" DockPanel.Dock="Right" MinWidth="0" Margin="6,0" Content="Archived" VerticalAlignment="Center" AutomationProperties.Name="Show archived companies" Click="ChangeFilter"/>
                                     <TextBlock Style="{DynamicResource Heading}" Text="Companies"/>
                                 </DockPanel>
                                 <ListBox x:Name="Companies" Margin="0,8,0,0" BorderThickness="0" Background="Transparent" ItemTemplate="{StaticResource Record}"
@@ -56,7 +56,7 @@
                             <StackPanel>
                                 <DockPanel>
                                     <Button x:Name="NewProject" DockPanel.Dock="Right" Style="{DynamicResource Action}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Content="+ New" AutomationProperties.Name="New project" Click="BeginEdit"/>
-                                    <CheckBox x:Name="ArchivedProjects" DockPanel.Dock="Right" Content="Archived" VerticalAlignment="Center" AutomationProperties.Name="Show archived projects" Click="ChangeFilter"/>
+                                    <CheckBox x:Name="ArchivedProjects" DockPanel.Dock="Right" MinWidth="0" Margin="6,0" Content="Archived" VerticalAlignment="Center" AutomationProperties.Name="Show archived projects" Click="ChangeFilter"/>
                                     <TextBlock Style="{DynamicResource Heading}" Text="Projects"/>
                                 </DockPanel>
                                 <ListBox x:Name="Projects" Margin="0,8,0,0" BorderThickness="0" Background="Transparent" ItemTemplate="{StaticResource Record}"

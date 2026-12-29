@@ -33,8 +33,15 @@ try
         CheckScope(window, company, second);
         if (Control(window, "Location").Name != "restored.sqlite")
             throw new InvalidOperationException("Restart did not open the recovered copy.");
+        Control(window, "VisualButton").AsButton().Invoke();
+        if (Control(window, "LargerText").AsCheckBox().IsChecked != true)
+            throw new InvalidOperationException("Larger text did not survive restart.");
+        Control(window, "ResetVisuals").AsButton().Invoke();
+        Wait("Larger text did not reset", () => Control(window, "LargerText").AsCheckBox().IsChecked == false);
+        Control(window, "VisualDone").AsButton().Invoke();
+        CheckScope(window, company, second);
     });
-    Console.WriteLine("Passed creation, company isolation, semester switching, backup, restore and restart.");
+    Console.WriteLine("Passed creation, company isolation, semester switching, recovery, restart and visual settings.");
     if (args.Length == 2)
     {
         Console.WriteLine("Fictional review only. Closing this window deletes the temporary workspace.");
@@ -156,4 +163,8 @@ void Exercise(Window window)
     Wait("Restore did not open a new file", () => Control(window, "Location").Name == "restored.sqlite");
     CheckScope(window, company, second);
     if (!snapshot.SequenceEqual(File.ReadAllBytes(backup))) throw new InvalidOperationException("Backup changed.");
+    Press("VisualButton");
+    Control(window, "LargerText").AsCheckBox().IsChecked = true;
+    Press("VisualDone");
+    CheckScope(window, company, second);
 }

@@ -3,6 +3,9 @@ using System.Text.Json;
 
 namespace PageFortyTwo;
 
+internal sealed record VisualPreferences(bool FollowWindows = true, bool HighContrast = false,
+    bool LargerText = false, bool EnhancedFocus = false, bool ReduceAnimations = false);
+
 public sealed class ProjectState
 {
     public string? Site { get; set; }
@@ -28,6 +31,7 @@ public sealed class WorkspaceStore
 
     readonly string file;
     internal string LocalPathFile => Path.ChangeExtension(file, ".local-path");
+    internal string VisualFile => Path.ChangeExtension(file, ".visual.json");
     readonly string? previousFile;
 
     public WorkspaceStore() : this(DefaultPath, Path.Combine(LocalData, "Miners", "workspace.json")) { }
@@ -60,7 +64,23 @@ public sealed class WorkspaceStore
         }
     }
 
-    public void Save(WorkspaceState state)
+    internal VisualPreferences LoadVisuals()
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<VisualPreferences>(File.ReadAllText(VisualFile)) ?? new();
+        }
+        catch (Exception error) when (error is IOException or JsonException or UnauthorizedAccessException)
+        {
+            return new();
+        }
+    }
+
+    internal void SaveVisuals(VisualPreferences preferences) => Write(VisualFile, preferences);
+
+    public void Save(WorkspaceState state) => Write(file, state);
+
+    static void Write<T>(string file, T state)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         var temp = file + ".tmp";

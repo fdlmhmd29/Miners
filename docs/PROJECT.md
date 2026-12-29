@@ -16,6 +16,16 @@ Open `desktop\PageFortyTwo\bin\Release\net10.0-windows\PageFortyTwo.exe` after b
 
 The app stores the last workspace path in `%LOCALAPPDATA%\PageFortyTwo\workspace.local-path`. If a file is missing or fails verification, locate a valid workspace or restore a backup. The path, workspace and backups are unencrypted.
 
+### Adjust accessibility
+
+Choose the gear in the local title bar or **Settings** → **Accessibility settings** in the sample. Changes apply immediately in both workspaces. Press **Done** or Esc to return. [See the settings](../design/screenshots/accessibility-350.png) and [larger text with high contrast](../design/screenshots/accessibility-large.png).
+
+- **Follow Windows settings** starts on. Changing **High contrast** or **Reduce animations** switches to manual preferences for both. Windows high contrast always takes priority. Reduced motion disables app drop-down animations. Windows controls its own dialogs.
+- **Larger text** increases body text from 14 to 17 device-independent pixels. **Enhanced keyboard focus** adds a black and white outline. These options work independently of the Windows preference switch.
+- **Reset to default** resumes Windows contrast and motion preferences and turns off the extra text size and focus outline. It preserves the selected project and semester.
+
+The app saves these choices in `%LOCALAPPDATA%\PageFortyTwo\workspace.visual.json`. They stay out of workspace backups. Temporary reviews keep their own settings until the review closes.
+
 ### Explore the sample documents
 
 Choose **View sample**. Use **Exit sample** to return to your local workspace. See the sample [wide](../design/screenshots/workspace-1160.png) and [narrow](../design/screenshots/workspace-440.png) layouts.

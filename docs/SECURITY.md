@@ -12,6 +12,7 @@ The maintainer should acknowledge the report privately, identify affected versio
 
 Use the [most recent preview](https://github.com/fdlmhmd29/PageFortyTwo/releases) for reproduction when safe. Include the original affected version. The project has no long-term support schedule.
 
+- Accessibility preferences contain five switches in `%LOCALAPPDATA%\PageFortyTwo\workspace.visual.json`. The temporary review stores its own copy. A failed save leaves the switches usable for that session and shows a warning.
 - The sample workspace uses fictional documents. It stores search text, filters, names and selections in plain JSON at `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. It can read the older `%LOCALAPPDATA%\Miners\workspace.json` on first launch. Keep real details out of sample searches.
 - Missing or unreadable sample settings can result in a fresh state. The demo may retry failed saves without warning. Keep sample settings disposable.
 - The source build stores local names, reporting periods and selections in an unencrypted SQLite file. The full path is plain text in `%LOCALAPPDATA%\PageFortyTwo\workspace.local-path`. Closing the app and removing that pointer stops automatic reopening. Keep databases and backups in private, unsynced folders. Use fictional names only. The app cannot detect every synced folder.

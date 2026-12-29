@@ -38,6 +38,10 @@ For example, a facility area appears as 12 ha in the introduction and 10 ha in a
 - Support compact and comfortable spacing, keyboard focus, accessible names, high contrast and display scaling. Keep status understandable without color. Preserve tab order when panes collapse.
 - Keep background progress quiet. For unavailable files, offer a way to locate the file or make it available locally. For interrupted jobs, preserve completed reviews and offer retry. For an empty project, offer to link a folder or add a file.
 
+### Accessibility settings
+
+The [local gear](../design/screenshots/local-440.png) and the sample Settings page open the same [visual preferences](PROJECT.md#adjust-accessibility). Compare the [narrow default](../design/screenshots/accessibility-350.png) with [high contrast and larger text](../design/screenshots/accessibility-1160.png). Keep basic focus feedback, keyboard navigation and accessible names active with every combination of preferences.
+
 ## Reviewing the workspace
 
 Use the [WPF review skill](../.agents/skills/impeccable-wpf/SKILL.md) for an [Impeccable](https://impeccable.style/docs/)-informed critique. Keep this guide and the [project workflow](PROJECT.md) as the design context. In Codex, for example, ask `$impeccable-wpf review the supporting document list beside Word`.

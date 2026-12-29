@@ -35,7 +35,7 @@
                 </Viewbox>
                 <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="20" FontWeight="SemiBold" Margin="9,0" VerticalAlignment="Center"/>
             </StackPanel>
-            <TextBlock x:Name="LocalTitle" Text="Page Forty Two" FontWeight="SemiBold" FontSize="18" Margin="16,0,142,0" VerticalAlignment="Center" Visibility="{DynamicResource Narrow}"/>
+            <TextBlock x:Name="LocalTitle" Text="Page Forty Two" FontWeight="SemiBold" FontSize="18" Margin="16,0,178,0" VerticalAlignment="Center" Visibility="{DynamicResource Narrow}"/>
             <StackPanel x:Name="SampleMenu" Orientation="Horizontal" HorizontalAlignment="Left" Margin="7,0" WindowChrome.IsHitTestVisibleInChrome="True" Visibility="{DynamicResource Narrow}">
                 <Button Style="{StaticResource SmallButton}" Click="MenuClick" ToolTip="Toggle navigation" AutomationProperties.Name="Toggle navigation" ><Path Style="{StaticResource Icon}" Data="{StaticResource navigation}" Width="17" Height="17"/></Button>
             </StackPanel>
@@ -43,11 +43,11 @@
                 <TextBox x:Name="Search" Padding="36,5,40,5" MinHeight="34" VerticalContentAlignment="Center" AutomationProperties.Name="Search Page Forty Two" TextChanged="SearchChanged" GotKeyboardFocus="SearchFocused" LostKeyboardFocus="SearchLostFocus"/>
                 <Path Style="{StaticResource Icon}" Data="{StaticResource search}" HorizontalAlignment="Left" Margin="12,0" Width="16" Height="16" IsHitTestVisible="False" Fill="{DynamicResource Subtle}"/>
                 <TextBlock x:Name="Hint" Margin="37,0,0,0" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                <TextBlock x:Name="Shortcut" Text="Ctrl+K" FontSize="12" Margin="0,0,12,0" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Subtle}" IsHitTestVisible="False"/>
+                <TextBlock x:Name="Shortcut" Text="Ctrl+K" FontSize="{DynamicResource SmallText}" Margin="0,0,12,0" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Subtle}" IsHitTestVisible="False"/>
                 <Popup x:Name="Suggestions" Placement="Bottom" PlacementTarget="{Binding ElementName=Search}" AllowsTransparency="True" StaysOpen="True" PopupAnimation="None">
                     <Border Style="{StaticResource CardBox}" Width="{Binding ActualWidth, ElementName=Search}" Padding="5" Margin="0,3,0,0">
                         <StackPanel>
-                            <TextBlock Text="Sample workspace" Foreground="{DynamicResource Subtle}" FontSize="12" Margin="9,4"/>
+                            <TextBlock Text="Sample workspace" Foreground="{DynamicResource Subtle}" FontSize="{DynamicResource SmallText}" Margin="9,4"/>
                             <ListBox x:Name="Results" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource Row}" MaxHeight="310" Focusable="False" IsTabStop="False" PreviewMouseLeftButtonDown="PickResult" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                 <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" Margin="8,0"/></DataTemplate></ListBox.ItemTemplate>
                             </ListBox>
@@ -57,6 +57,10 @@
                 </Popup>
             </Grid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button x:Name="VisualButton" Click="OpenVisuals" Style="{StaticResource SmallButton}" Height="38" Width="38"
+                        AutomationProperties.Name="Accessibility settings" ToolTip="Accessibility settings">
+                    <Path Style="{StaticResource Icon}" Data="{StaticResource settings}"/>
+                </Button>
                 <Button x:Name="Caption0" Click="CaptionClick" AutomationProperties.Name="Minimize" ToolTip="Minimize" Width="45" Height="38" Style="{StaticResource Action}" FontFamily="Segoe Fluent Icons" FontSize="10" Content="&#xE921;"/>
                 <Button x:Name="Caption1" Click="CaptionClick" AutomationProperties.Name="Maximize" ToolTip="Maximize" Width="45" Height="38" Style="{StaticResource Action}" FontFamily="Segoe Fluent Icons" FontSize="10" Content="&#xE922;"/>
                 <Button x:Name="Caption2" Click="CaptionClick" AutomationProperties.Name="Close" ToolTip="Close" Width="45" Height="38" Style="{StaticResource Action}" FontFamily="Segoe Fluent Icons" FontSize="10" Content="&#xE8BB;"/>
@@ -165,6 +169,8 @@
                             </StackPanel>
                         </StackPanel>
                         <StackPanel x:Name="Preferences" Visibility="Collapsed">
+                            <Button x:Name="SampleVisualButton" Style="{StaticResource Action}" HorizontalAlignment="Left"
+                                    Click="OpenVisuals" Margin="0,0,0,18" Content="Accessibility settings"/>
                             <TextBlock Text="Display density" Style="{StaticResource Heading}"/>
                             <CheckBox x:Name="Compact" Content="Use compact rows" Margin="0,14" Checked="DensityChanged" Unchecked="DensityChanged"/>
                             <TextBlock Text="Compact rows last until you close Page Forty Two. Your place in each project is saved on this computer." TextWrapping="Wrap"/>
@@ -186,8 +192,8 @@
                                                     </Button>
                                                     <ContentControl DockPanel.Dock="Left" Content="{Binding}" ContentTemplate="{StaticResource FileIcon}" Margin="0,0,13,0" VerticalAlignment="Center"/>
                                                     <StackPanel VerticalAlignment="Center" Margin="0,0,6,0">
-                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
-                                                        <TextBlock Text="{Binding Modified}" Margin="0,4,0,0" Foreground="{DynamicResource Subtle}" FontSize="13"/>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="{DynamicResource FileText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                                        <TextBlock Text="{Binding Modified}" Margin="0,4,0,0" Foreground="{DynamicResource Subtle}" FontSize="{DynamicResource DetailText}"/>
                                                     </StackPanel>
                                                 </DockPanel>
                                             </Border>
@@ -216,7 +222,7 @@
                             </DockPanel>
                             <Border Style="{StaticResource CardBox}" Padding="0,0,0,3">
                                 <StackPanel>
-                                    <Grid Margin="4,0" Height="41" TextElement.Foreground="{DynamicResource Subtle}" TextElement.FontSize="13">
+                                    <Grid Margin="4,0" Height="41" TextElement.Foreground="{DynamicResource Subtle}" TextElement.FontSize="{DynamicResource DetailText}">
                                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="{DynamicResource SourceSize}"/><ColumnDefinition Width="{DynamicResource DateSize}"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="Name" Margin="26,0,0,0" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="Source" VerticalAlignment="Center"/>
@@ -235,7 +241,7 @@
                                                         <ContentControl Content="{Binding}" ContentTemplate="{StaticResource FileIcon}" VerticalAlignment="Center" Margin="0,0,11,0"/>
                                                         <StackPanel VerticalAlignment="Center" Margin="0,0,6,0">
                                                             <TextBlock x:Name="FileName" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
-                                                            <TextBlock Visibility="{DynamicResource Narrow}" Foreground="{DynamicResource Subtle}" FontSize="12">
+                                                            <TextBlock Visibility="{DynamicResource Narrow}" Foreground="{DynamicResource Subtle}" FontSize="{DynamicResource SmallText}">
                                                                 <Run Text="{Binding Source, Mode=OneWay}"/> · <Run Text="{Binding Modified, Mode=OneWay}"/>
                                                             </TextBlock>
                                                         </StackPanel>
@@ -283,7 +289,7 @@
                                     <TextBlock Text="{Binding Name}" Style="{StaticResource Heading}" TextWrapping="Wrap"/>
                                     <TextBlock Text="{Binding Location}" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" Margin="0,6,0,18"/>
                                     <TextBox Text="{Binding Text, Mode=OneWay}" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" IsReadOnly="True" Padding="0" AutomationProperties.Name="Sample excerpt"/>
-                                    <TextBlock Text="Fictional excerpt for preview only" Foreground="{DynamicResource Subtle}" FontSize="12" Margin="0,24,0,0"/>
+                                    <TextBlock Text="Fictional excerpt for preview only" Foreground="{DynamicResource Subtle}" FontSize="{DynamicResource SmallText}" Margin="0,24,0,0"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -291,5 +297,37 @@
                 </ScrollViewer>
             </Border>
         </Grid>
+        <Border x:Name="VisualSettings" Grid.Row="1" Visibility="Collapsed" Background="{DynamicResource Surface}"
+                BorderBrush="{DynamicResource Line}" BorderThickness="1,1,1,0" CornerRadius="12,12,0,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <StackPanel MaxWidth="540" Margin="18,24">
+                    <DockPanel Margin="0,0,0,18">
+                        <Button DockPanel.Dock="Right" x:Name="VisualDone" Content="Done" Style="{StaticResource Primary}"
+                                Click="CloseVisuals" ToolTip="Return to workspace (Esc)"/>
+                        <TextBlock Text="Accessibility" FontSize="26" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Border Style="{StaticResource CardBox}" Padding="16,12">
+                        <StackPanel>
+                            <CheckBox x:Name="FollowWindows" Content="Follow Windows settings" Checked="VisualChanged" Unchecked="VisualChanged"/>
+                            <TextBlock x:Name="WindowsHint" Margin="0,4,0,12" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                            <Border Height="1" Background="{DynamicResource Line}" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="HighContrast" Content="High contrast" Checked="VisualChanged" Unchecked="VisualChanged" Margin="0,4"/>
+                            <CheckBox x:Name="ReduceAnimations" Content="Reduce animations" Checked="VisualChanged" Unchecked="VisualChanged" Margin="0,4"
+                                      AutomationProperties.HelpText="Disables drop-down animations in Page Forty Two."/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardBox}" Padding="16,10" Margin="0,12,0,0">
+                        <StackPanel>
+                            <CheckBox x:Name="LargerText" Content="Larger text" Checked="VisualChanged" Unchecked="VisualChanged" Margin="0,4"/>
+                            <CheckBox x:Name="EnhancedFocus" Content="Enhanced keyboard focus" Checked="VisualChanged" Unchecked="VisualChanged" Margin="0,4"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="VisualStatus" TextWrapping="Wrap" Margin="0,16,0,8"
+                               Foreground="{DynamicResource Subtle}" AutomationProperties.LiveSetting="Polite"/>
+                    <Button x:Name="ResetVisuals" Style="{StaticResource Action}" Content="Reset to default" Click="VisualChanged"
+                            HorizontalAlignment="Left" Foreground="{DynamicResource Accent}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
     </Grid>
 </Window>

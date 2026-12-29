@@ -39,16 +39,8 @@ public partial class MainWindow : Window
         }
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
-        if (SystemParameters.HighContrast)
-        {
-            foreach (string key in new[] { "Card", "Surface", "Backdrop", "Selection", "Hover" })
-                Resources[key] = SystemColors.WindowBrush;
-            Resources["Ink"] = Resources["Subtle"] = Resources["Line"] = SystemColors.WindowTextBrush;
-            Resources["Accent"] = SystemColors.HighlightBrush;
-            Resources["OnAccent"] = SystemColors.HighlightTextBrush;
-        }
+        InitializeVisuals();
         ApplyDensity();
-        LayoutShell(Width);
         Local.SampleRequested += EnterSample;
         Closed += (_, _) => Local.CloseDatabase();
         Local.Start(store.LocalPathFile);
@@ -113,6 +105,8 @@ public partial class MainWindow : Window
 
     void Navigate(object sender, RoutedEventArgs e)
     {
+        // A collapsed sidebar can receive navigation before WPF groups the radio buttons.
+        if (current != null && current != sender) current.IsChecked = false;
         if (current != null && !goingBack) history.Push(current);
         current = (RadioButton)sender;
         if (narrow) { expanded = false; LayoutShell(ActualWidth); }
@@ -329,6 +323,15 @@ public partial class MainWindow : Window
 
     void HandleKey(object sender, KeyEventArgs e)
     {
+        if (VisualSettings.IsVisible)
+        {
+            if (e.Key == Key.Escape)
+            {
+                CloseVisuals(this, e);
+                e.Handled = true;
+            }
+            return;
+        }
         if (Sample.Visibility != Visibility.Visible) return;
         if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.K)
         {
@@ -390,6 +393,7 @@ public partial class MainWindow : Window
         var labels = expanded ?? width >= 960;
         wide = !narrow && (!labels || width >= 900);
         var sample = Sample.Visibility == Visibility.Visible;
+        VisualButton.Visibility = Show(!sample && VisualSettings.Visibility != Visibility.Visible);
         LocalTitle.Visibility = Show(!sample && !wide);
         SearchArea.Visibility = Show(sample);
         SampleMenu.Visibility = Show(sample && !wide);
