@@ -28,7 +28,7 @@ The maintainer owns the technical checks and release. The consultant judges whet
 A consultant has two companies with projects named Pelaksanaan RKL-RPL. Renaming one project must preserve both semester periods and the active selection without changing the other company's project. See the [semester walkthrough](DOMAIN.md#walk-through-a-semester-change).
 
 1. Use **WS-02**, **WS-03**, **WS-04** and **REL-01** from the [requirements](REQUIREMENTS.md). Try the same display names, an interrupted save and a restart.
-2. Review how records are identified before coding. The current preview stores names as keys. See the [proposed identity decision](ADR/0002-workspace-identity.md).
+2. Review how records are identified before coding. The sample uses names as keys. Local workspaces use stable IDs. See the [identity decision](ADR/0002-workspace-identity.md).
 3. Exercise **UAT-03** and **UAT-04** in the [test plan](TESTING.md). Record anything that remains unverified. Folder access belongs to Phase 3B.
 
 ## Releases, support and retirement

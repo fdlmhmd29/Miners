@@ -30,13 +30,16 @@ public class WindowTests
             var store = new WorkspaceStore(file);
             try
             {
-                var app = new App();
+                var app = new App { ShutdownMode = ShutdownMode.OnExplicitShutdown };
                 app.InitializeComponent();
+                CheckLocalWorkspaces();
                 var window = new MainWindow(store) { ShowActivated = false, ShowInTaskbar = false, Left = -5000, Top = 0,
                     WindowStartupLocation = WindowStartupLocation.Manual };
                 window.Show();
                 try
                 {
+                    window.Local.SampleButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    window.UpdateLayout();
                     Assert.Equal("Page Forty Two", window.Title);
                     Assert.Equal("Search Page Forty Two", AutomationProperties.GetName((TextBox)window.FindName("Search")));
                     var files = (ListBox)window.FindName("FileList");
@@ -127,6 +130,8 @@ public class WindowTests
                 restored.Show();
                 try
                 {
+                    restored.Local.SampleButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    restored.UpdateLayout();
                     var amdal = (Workspace)restored.DataContext;
                     Assert.Equal("AMDAL", amdal.Project);
                     Assert.Equal("Kalimantan Selatan", amdal.Site);
@@ -162,6 +167,154 @@ public class WindowTests
         thread.Start();
         Assert.True(thread.Join(TimeSpan.FromSeconds(30)));
         if (error != null) ExceptionDispatchInfo.Capture(error).Throw();
+    }
+
+    static void CheckLocalWorkspaces()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        string PathIn(string name) => Path.Combine(folder.FullName, name);
+        var file = PathIn("projects.sqlite");
+        var backup = PathIn("backup.sqlite");
+        var copy = PathIn("restored.sqlite");
+        var json = PathIn("sample.json");
+        var store = new WorkspaceStore(json);
+        MainWindow Open()
+        {
+            var w = new MainWindow(store) { ShowActivated = false, ShowInTaskbar = false, Left = -5000,
+                Top = 0, WindowStartupLocation = WindowStartupLocation.Manual };
+            w.Show();
+            return w;
+        }
+        var window = Open();
+        try
+        {
+            var local = window.Local;
+            void Click(Button button)
+            {
+                window.UpdateLayout();
+                Assert.True(button.IsEnabled && button.IsVisible, button.Name);
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                window.UpdateLayout();
+            }
+            void Save(Button button, string name, bool periodic = false)
+            {
+                Click(button);
+                local.RecordName.Text = name;
+                local.Periodic.IsChecked = periodic;
+                Click(local.SaveName);
+                Assert.False(local.Editor.IsVisible);
+            }
+            void Filter(CheckBox check)
+            {
+                check.IsChecked = !check.IsChecked;
+                check.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                window.UpdateLayout();
+            }
+            Assert.True(local.Welcome.IsVisible);
+            Assert.False(window.Sample.IsVisible);
+            Capture(window, "local-start");
+            local.LoadFile(file, true);
+            Assert.Empty(local.Companies.Items);
+            Save(local.NewCompany, "PT Contoh");
+            Save(local.NewProject, "RINTEK");
+            Assert.False(local.Periods.IsVisible);
+            Save(local.NewProject, "Pelaksanaan RKL-RPL", true);
+            Assert.Empty(local.History.Items);
+            local.Year.Text = "bad";
+            Click(local.OpenPeriod);
+            Assert.True(local.Status.IsVisible);
+            local.Year.Text = "2026";
+            Click(local.OpenPeriod);
+            local.Number.SelectedIndex = 1;
+            Click(local.OpenPeriod);
+            Assert.Equal("Semester II 2026", local.History.Text);
+            local.History.SelectedIndex = 0;
+            Click(local.OpenPeriod);
+            Assert.Equal(2, local.History.Items.Count);
+            Assert.Equal("Semester I 2026", local.History.Text);
+            foreach (int width in TestWidths)
+            {
+                window.Width = width;
+                window.UpdateLayout();
+                Assert.Equal(width >= 740 ? 1 : 0, Grid.GetColumn(local.ProjectCard));
+                Assert.True(local.Body.ActualWidth < width);
+                Assert.True(local.OpenPeriod.IsVisible);
+                Capture(window, $"local-{width}");
+            }
+            Click(local.ArchiveProject);
+            Assert.False(local.Scope.IsVisible);
+            Filter(local.ArchivedProjects);
+            Assert.Single(local.Projects.Items);
+            local.Projects.SelectedIndex = 0;
+            Click(local.ArchiveProject);
+            Filter(local.ArchivedProjects);
+            local.Projects.SelectedIndex = 0;
+            Save(local.RenameProject, "Monitoring");
+            Save(local.RenameCompany, "PT Example");
+            Save(local.NewCompany, "PT Other");
+            Assert.Empty(local.Projects.Items);
+            Save(local.NewProject, "Monitoring", true);
+            Assert.Empty(local.History.Items);
+            Click(local.ArchiveCompany);
+            Filter(local.ArchivedCompanies);
+            local.Companies.SelectedIndex = 0;
+            Assert.Empty(local.Projects.Items);
+            Click(local.ArchiveCompany);
+            Filter(local.ArchivedCompanies);
+            local.Companies.SelectedIndex = 0;
+            local.Projects.SelectedIndex = 0;
+            Assert.Equal("Semester I 2026", local.History.Text);
+            Assert.False(File.Exists(json));
+            local.SaveBackup(json);
+            Assert.False(File.Exists(json));
+            Assert.True(local.Status.IsVisible);
+            local.SaveBackup(backup);
+            var bytes = File.ReadAllBytes(backup);
+            local.SaveBackup(backup);
+            Assert.True(local.Status.IsVisible);
+            Assert.Equal(bytes, File.ReadAllBytes(backup));
+            Save(local.RenameCompany, "Changed");
+            local.RestoreBackup(backup, copy);
+            Assert.Equal("PT Example", local.ScopeCompany.Text);
+            Assert.Equal(bytes, File.ReadAllBytes(backup));
+            Click(local.SampleButton);
+            Assert.DoesNotContain("PT Example", File.ReadAllText(json));
+            Assert.False(local.IsVisible);
+            Click(window.ExitSample);
+            Assert.False(window.Sample.IsVisible);
+            Assert.False(window.SearchArea.IsVisible);
+            window.Close();
+            window = Open();
+            local = window.Local;
+            Assert.Equal(copy, local.Location.ToolTip);
+            Assert.True(local.Scope.IsVisible);
+            Assert.Equal("Monitoring", local.ScopeProject.Text);
+            Assert.Equal("Semester I 2026", local.History.Text);
+            var damaged = PathIn("damaged.sqlite");
+            File.WriteAllText(damaged, "invalid");
+            local.LoadFile(damaged, false);
+            Assert.True(local.Status.IsVisible);
+            Assert.Equal(copy, local.Location.ToolTip);
+            Assert.Equal("invalid", File.ReadAllText(damaged));
+            Assert.Equal("PT Example", local.ScopeCompany.Text);
+            // Simulate losing the database while switching to a different company.
+            local.CloseDatabase();
+            local.Companies.SelectedIndex = 1;
+            Assert.True(local.Status.IsVisible);
+            Assert.False(local.Scope.IsVisible);
+            Assert.Empty(local.Projects.Items);
+            window.Close();
+            File.Move(copy, PathIn("moved.sqlite"));
+            window = Open();
+            Assert.True(window.Local.Status.IsVisible);
+            Assert.True(window.Local.Welcome.IsVisible);
+            Assert.False(File.Exists(copy));
+        }
+        finally
+        {
+            window.Close();
+            folder.Delete(recursive: true);
+        }
     }
 
     static string AccessibleName(Button button)

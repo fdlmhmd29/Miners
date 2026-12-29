@@ -1,6 +1,8 @@
 # Working alongside Microsoft Word
 
-The [current Windows workspace](../design/screenshots/workspace-1160.png) shows the Page Forty Two identity. The [original Fluent mockup](../design/mockups/fluent/project-workspace.png) and earlier concepts retain the original Miners name as design history. Screen text, counts, dates and sample companies in the images are illustrative. The interface uses English. Document content, measurements and writing instructions retain their original language.
+The [start screen](../design/screenshots/local-start.png) offers creation, opening and backup recovery. The [wide workspace](../design/screenshots/local-1160.png) shows companies and projects side by side. In the [narrow layout](../design/screenshots/local-440.png) they stack above the selected company, project and semester. **View sample** and **Exit sample** switch between local records and the fictional document demo.
+
+The [sample workspace](../design/screenshots/workspace-1160.png) shows the Page Forty Two identity. The [original Fluent mockup](../design/mockups/fluent/project-workspace.png) and earlier concepts retain the original Miners name as design history. Screen text, counts, dates and sample companies in the images are illustrative. The interface uses English. Document content, measurements and writing instructions retain their original language.
 
 ![Page Forty Two in Windows with Documents selected, a main Word file and a list of supporting files](../design/screenshots/workspace-1160.png)
 

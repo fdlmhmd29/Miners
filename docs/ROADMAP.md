@@ -1,6 +1,6 @@
 # Page Forty Two roadmap
 
-Phases 1 and 2 delivered a [Windows preview](PROJECT.md) with synthetic documents and saved preferences. Consultant acceptance remains pending. The next milestone is Phase 3A, creating workspaces that can survive renames and restarts. The first end-to-end goal is the surface-water report section through Phase 7.
+Phases 1 and 2 delivered a [Windows preview](PROJECT.md) with synthetic documents and saved preferences. Consultant acceptance remains pending. Phase 3A adds local workspaces that survive renames and restarts. The first end-to-end goal is the surface-water report section through Phase 7.
 
 Follow the [development lifecycle](SDLC.md) for each milestone. The [requirements register](REQUIREMENTS.md) maps outcomes to [tests and acceptance scenarios](TESTING.md). See the [changelog](CHANGELOG.md) for shipped features.
 
@@ -32,9 +32,9 @@ Checked on 26 December 2026 in the project workspace. This snapshot records what
 
 ## Milestones and exit checks
 
-Phase 2.5 adds [pull request checks and Windows packaging](CONTRIBUTING.md), [maintenance](SDLC.md#maintenance) and [diagnostics requirements](SECURITY.md#local-diagnostics-requirements). Check that main requires both jobs, security scans are active and a clean Windows candidate matches its checksum. Publication remains manual. The next application milestone is Phase 3A.
+Phase 2.5 adds [pull request checks and Windows packaging](CONTRIBUTING.md), [maintenance](SDLC.md#maintenance) and [diagnostics requirements](SECURITY.md#local-diagnostics-requirements). Check that main requires both jobs, security scans are active and a clean Windows candidate matches its checksum. Publication remains manual.
 
-The first part of 3A is [SQLite storage review](DATABASE.md#phase-3a-storage-review). The WPF preview still uses the sample workspace. Desktop integration, backup controls and consultant acceptance follow storage review.
+The Phase 3A desktop now uses [SQLite storage](DATABASE.md#phase-3a-storage-review) for local records and recovery. Try [UAT-03 and UAT-04](TESTING.md#consultant-acceptance) with fictional records. Consultant review and a real upgrade test remain pending.
 
 | Phase | Work | How to verify it |
 | --- | --- | --- |

@@ -1,5 +1,5 @@
 Page Forty Two
-Windows desktop v0.1.0-preview.2
+Windows desktop v0.1.0-preview.3
 
 Use 64-bit Windows on an x64 PC with the .NET 10 Desktop Runtime.
 https://dotnet.microsoft.com/en-us/download/dotnet/10.0
@@ -7,11 +7,19 @@ https://dotnet.microsoft.com/en-us/download/dotnet/10.0
 Extract all files together and run PageFortyTwo.exe. This preview is unsigned.
 No Python installation or Word account is needed for the sample workspace.
 
+Use fictional records only. Create a workspace in a private local folder.
+Files and backups are unencrypted. Keep them outside OneDrive and Google Drive.
+Choose + New under Companies, then + New under Projects. For Pelaksanaan
+RKL-RPL, select Report by semester and open a year and semester.
+Back up saves a new file. Restore backup opens a separate copy.
+The last workspace path is stored in %LOCALAPPDATA%\PageFortyTwo\workspace.local-path.
+
+Choose View sample for the separate fictional document workspace.
 Try Ctrl+K, type peta and press Enter. Select Preview and use Esc to return.
 In Overview, try the AMDAL project with three main documents. Switch back to
 see your previous selection. Bookmarks last until the window closes.
 
-All documents are fictional. The app saves selections and search text under
+The sample saves selections and search text under
 %LOCALAPPDATA%\PageFortyTwo\workspace.json. Keep real client data out of
 the preview and public issue reports.
 
@@ -25,8 +33,9 @@ Public License, version 3 only (AGPL-3.0-only). It comes without warranty.
 Read LICENSE.txt for the full terms.
 
 Download the corresponding source for this build from
-https://github.com/fdlmhmd29/PageFortyTwo/archive/refs/tags/v0.1.0-preview.2.zip
+https://github.com/fdlmhmd29/PageFortyTwo/archive/refs/tags/v0.1.0-preview.3.zip
 Build instructions are in docs/CONTRIBUTING.md in that archive.
 
 The Microsoft Fluent icons and .NET app host retain their MIT notices in
 Fluent-Icons-LICENSE.txt and DotNet-AppHost-LICENSE.txt.
+See SQLite-NOTICES.txt for Microsoft.Data.Sqlite, SQLitePCLRaw and SQLite.

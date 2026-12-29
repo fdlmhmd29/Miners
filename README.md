@@ -13,11 +13,17 @@ Page Forty Two helps environmental consultants organize the evidence behind a re
 
 Download the **win-x64 ZIP** from [Releases](https://github.com/fdlmhmd29/PageFortyTwo/releases). Install the [Windows x64 .NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) if needed. Extract the whole ZIP and open `PageFortyTwo.exe`. The preview is unsigned.
 
+Preview 2 opens the fictional document demo directly. In a [source build](#build-and-contribute), choose **View sample** to try the same steps.
+
 1. Press **Ctrl+K**, type `peta` and select a map. Open **Preview** and press **Esc** to return.
 2. Bookmark a supporting file with **Add to collection**. Bookmarks last for this session.
 3. Switch to the AMDAL project in **Overview** to see three main documents. Switch back to recover the previous selection.
 
 The desktop preview works offline with fictional documents. It stores selections and search text in `%LOCALAPPDATA%\PageFortyTwo\workspace.json`. Use sample queries only. Connecting folders, checking a live Word report and exporting reviewed evidence are [planned](docs/ROADMAP.md).
+
+### Local workspaces in the source build
+
+[Create a workspace](docs/PROJECT.md#try-the-windows-shell) to organize fictional companies, projects and semesters in SQLite. Back up to a new file and restore into a separate copy. Keep these unencrypted files in a private folder outside OneDrive and Google Drive. The app remembers the last file path on this computer. [See the narrow layout](design/screenshots/local-440.png).
 
 ## Try the lab reader
 
@@ -64,4 +70,4 @@ Starting with **v0.1.0-preview.2**, each Windows release includes the license an
 
 ### Third-party components
 
-The [Fluent icons](desktop/PageFortyTwo/Fluent-Icons-LICENSE.txt), [.NET app host](desktop/PageFortyTwo/DotNet-AppHost-LICENSE.txt), [Ponytail](.agents/skills/ponytail/LICENSE), [ECC Python patterns](.agents/skills/python-patterns/LICENSE) and [ECC Python testing](.agents/skills/python-testing/LICENSE) retain their MIT notices. The Python reader uses [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) under its AGPLv3 option. The Windows ZIP does not bundle Python or PyMuPDF.
+The [Fluent icons](desktop/PageFortyTwo/Fluent-Icons-LICENSE.txt), [.NET app host](desktop/PageFortyTwo/DotNet-AppHost-LICENSE.txt), [Ponytail](.agents/skills/ponytail/LICENSE), [ECC Python patterns](.agents/skills/python-patterns/LICENSE) and [ECC Python testing](.agents/skills/python-testing/LICENSE) retain their MIT notices. The desktop app includes [SQLite component notices](desktop/PageFortyTwo/SQLite-NOTICES.txt). The Python reader uses [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) under its AGPLv3 option. The Windows ZIP does not bundle Python or PyMuPDF.

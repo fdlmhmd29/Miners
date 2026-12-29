@@ -1,0 +1,124 @@
+<UserControl x:Class="PageFortyTwo.LocalWorkspace"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{DynamicResource Ink}" PreviewKeyDown="HandleKey">
+    <UserControl.Resources>
+        <DataTemplate x:Key="Record">
+            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Margin="12,7"/>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Border Background="{DynamicResource Surface}" CornerRadius="12,12,0,0" BorderBrush="{DynamicResource Line}" BorderThickness="1,1,1,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel x:Name="Body" Margin="16" MaxWidth="1040" SizeChanged="Reflow">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" x:Name="SampleButton" Style="{DynamicResource Action}" Content="View sample" Click="ViewSample"/>
+                    <TextBlock x:Name="Title" Style="{DynamicResource Heading}" Text="Local workspace" TextWrapping="Wrap"/>
+                </DockPanel>
+                <TextBlock x:Name="Location" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" Margin="0,3,0,0" Visibility="Collapsed"/>
+                <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,10,0,0" FontWeight="SemiBold" Visibility="Collapsed"
+                           AutomationProperties.LiveSetting="Polite" Focusable="True" KeyboardNavigation.IsTabStop="False"/>
+                <Border x:Name="Welcome" Style="{DynamicResource CardBox}" Padding="22" Margin="0,24,0,0">
+                    <StackPanel>
+                        <Path Style="{DynamicResource Icon}" Data="{DynamicResource building}" Width="30" Height="30"
+                              HorizontalAlignment="Left" Fill="{DynamicResource Accent}"/>
+                        <TextBlock Style="{DynamicResource Heading}" Text="Organize your projects" Margin="0,14,0,8" TextWrapping="Wrap"/>
+                        <TextBlock Text="Keep companies, projects and reporting semesters together in one file on this computer."
+                                   TextWrapping="Wrap" MaxWidth="490" HorizontalAlignment="Left"/>
+                        <WrapPanel Margin="0,16,0,0">
+                            <Button Style="{DynamicResource Primary}" Content="Create workspace" Click="NewFile" Margin="0,0,8,6"/>
+                            <Button Style="{DynamicResource Action}" Content="Open workspace" Click="OpenFile" Margin="0,0,8,6"/>
+                            <Button Style="{DynamicResource Action}" Content="Restore backup" Click="RestoreFile" Margin="0,0,0,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <StackPanel x:Name="Records" Visibility="Collapsed">
+                    <Grid x:Name="Browser" Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition x:Name="SecondColumn" Width="0"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Border Style="{DynamicResource CardBox}" Padding="12">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Button x:Name="NewCompany" DockPanel.Dock="Right" Style="{DynamicResource Action}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Content="+ New" AutomationProperties.Name="New company" Click="BeginEdit"/>
+                                    <CheckBox x:Name="ArchivedCompanies" DockPanel.Dock="Right" Content="Archived" VerticalAlignment="Center" AutomationProperties.Name="Show archived companies" Click="ChangeFilter"/>
+                                    <TextBlock Style="{DynamicResource Heading}" Text="Companies"/>
+                                </DockPanel>
+                                <ListBox x:Name="Companies" Margin="0,8,0,0" BorderThickness="0" Background="Transparent" ItemTemplate="{StaticResource Record}"
+                                         ItemContainerStyle="{DynamicResource FileRow}" AutomationProperties.Name="Companies" MaxHeight="210"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="CompanyChanged"/>
+                                <TextBlock x:Name="NoCompanies" Margin="0,8" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                                <WrapPanel x:Name="CompanyActions" Margin="0,8,0,0">
+                                    <Button x:Name="RenameCompany" Style="{DynamicResource Action}" Content="Rename" AutomationProperties.Name="Rename company" Click="BeginEdit"/>
+                                    <Button x:Name="ArchiveCompany" Style="{DynamicResource Action}" Click="ChangeArchive"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="ProjectCard" Grid.Row="1" Margin="0,12,0,0" Style="{DynamicResource CardBox}" Padding="12">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Button x:Name="NewProject" DockPanel.Dock="Right" Style="{DynamicResource Action}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Content="+ New" AutomationProperties.Name="New project" Click="BeginEdit"/>
+                                    <CheckBox x:Name="ArchivedProjects" DockPanel.Dock="Right" Content="Archived" VerticalAlignment="Center" AutomationProperties.Name="Show archived projects" Click="ChangeFilter"/>
+                                    <TextBlock Style="{DynamicResource Heading}" Text="Projects"/>
+                                </DockPanel>
+                                <ListBox x:Name="Projects" Margin="0,8,0,0" BorderThickness="0" Background="Transparent" ItemTemplate="{StaticResource Record}"
+                                         ItemContainerStyle="{DynamicResource FileRow}" AutomationProperties.Name="Projects" MaxHeight="210"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="ProjectChanged"/>
+                                <TextBlock x:Name="NoProjects" Margin="0,8" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                                <WrapPanel x:Name="ProjectActions" Margin="0,8,0,0">
+                                    <Button x:Name="RenameProject" Style="{DynamicResource Action}" Content="Rename" AutomationProperties.Name="Rename project" Click="BeginEdit"/>
+                                    <Button x:Name="ArchiveProject" Style="{DynamicResource Action}" Click="ChangeArchive"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border x:Name="Editor" Style="{DynamicResource CardBox}" Padding="18" Margin="0,20,0,0" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="EditTitle" Style="{DynamicResource Heading}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="EditContext" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                            <TextBox x:Name="RecordName" Padding="8" Margin="0,12" AutomationProperties.LabeledBy="{Binding ElementName=EditTitle}"/>
+                            <CheckBox x:Name="Periodic" Margin="0,0,0,12" AutomationProperties.Name="Report by semester">
+                                <TextBlock Text="Report by semester (Pelaksanaan RKL-RPL)" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <WrapPanel>
+                                <Button x:Name="SaveName" Content="Save" Style="{DynamicResource Primary}" Click="SaveEdit" Margin="0,0,8,0"/>
+                                <Button Content="Cancel" Style="{DynamicResource Action}" Click="CancelEdit"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="Scope" Style="{DynamicResource CardBox}" Padding="16" Margin="0,14,0,0" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="ScopeCompany" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="ScopeProject" Style="{DynamicResource Heading}" TextWrapping="Wrap" Margin="0,3"/>
+                            <StackPanel x:Name="Periods">
+                                <ComboBox x:Name="History" AutomationProperties.Name="Existing semesters" HorizontalAlignment="Left"
+                                          Margin="0,5,0,0" MinWidth="180" DisplayMemberPath="Label" SelectionChanged="PeriodChanged"/>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <StackPanel Margin="0,0,8,6">
+                                        <TextBlock Text="Year"/>
+                                        <TextBox x:Name="Year" AutomationProperties.Name="Year" Width="96" MaxLength="4" Padding="6" MinHeight="34"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,8,6">
+                                        <TextBlock Text="Semester"/>
+                                        <ComboBox x:Name="Number" AutomationProperties.Name="Semester" Width="84" MinHeight="34" SelectedIndex="0">
+                                            <ComboBoxItem Content="I"/><ComboBoxItem Content="II"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <Button x:Name="OpenPeriod" Style="{DynamicResource Primary}" VerticalAlignment="Bottom" Margin="0,0,0,6"
+                                            Content="Open" AutomationProperties.Name="Open semester" Click="OpenSemester"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <TextBlock x:Name="ReportHint" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <WrapPanel x:Name="FileActions" Margin="0,14,0,0">
+                        <Button Content="Back up" Style="{DynamicResource Action}" Click="BackupFile"/>
+                        <Button Content="Restore backup" Style="{DynamicResource Action}" Click="RestoreFile"/>
+                        <Button Content="Open workspace" Style="{DynamicResource Action}" Click="OpenFile"/>
+                        <Button Content="New workspace" Style="{DynamicResource Action}" Click="NewFile"/>
+                    </WrapPanel>
+                </StackPanel>
+                <TextBlock Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"
+                           Text="Preview · Use fictional names only. Workspace files and backups are unencrypted. Keep them outside synced folders."/>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

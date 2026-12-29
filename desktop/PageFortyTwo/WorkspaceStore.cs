@@ -27,6 +27,7 @@ public sealed class WorkspaceStore
     public static string DefaultPath => Path.Combine(LocalData, "PageFortyTwo", "workspace.json");
 
     readonly string file;
+    internal string LocalPathFile => Path.ChangeExtension(file, ".local-path");
     readonly string? previousFile;
 
     public WorkspaceStore() : this(DefaultPath, Path.Combine(LocalData, "Miners", "workspace.json")) { }
