@@ -10,9 +10,10 @@ These groups map [requirements](REQUIREMENTS.md) to actual test names. Run the a
 | --- | --- | --- |
 | D1 | [WindowTests](../desktop/PageFortyTwo.Tests/WindowTests.cs) · `StartupUriCanConstructTheWindow`, `WorkspaceResizesAndKeepsSelection` | Local startup, same-name projects across companies, semester switching, renaming, archive and restore, restart, backup destination checks, recovery, failed company switch, missing and damaged files. Sample isolation, four widths, native action names, bookmarks, long names, search and AMDAL previews. File operations use temporary paths directly. Windows dialogs need a hands-on check. |
 | D2 | [WorkspaceTests](../desktop/PageFortyTwo.Tests/WorkspaceTests.cs) · `FilteringKeepsOnlyAVisibleSelection`, `BookmarksAreSessionOnlyAndRemovingTheLastClearsSelection`, `RestoresSelectionFiltersSiteAndPeriod` | Sample selection, filters, bookmark lifetime and saved context. A restored period label alone cannot establish file eligibility. |
-| D3 | [WorkspaceStoreTests](../desktop/PageFortyTwo.Tests/WorkspaceStoreTests.cs) · `FirstLaunchReadsOldWorkspaceAndSavesOnlyToNewFile`, `StoreRoundTripsAndToleratesAMissingOrCorruptFile` | JSON settings, previous app path and invalid input fallback. Database restoration is a separate test. |
+| D3 | [WorkspaceStoreTests](../desktop/PageFortyTwo.Tests/WorkspaceStoreTests.cs) · `ReviewProfileCannotRedirectOrFallBackToUserSettings`, `FirstLaunchReadsOldWorkspaceAndSavesOnlyToNewFile`, `StoreRoundTripsAndToleratesAMissingOrCorruptFile` | Isolated review settings, JSON settings, previous app path and invalid input fallback. Database restoration is a separate test. |
 | D4 | [WorkspaceDatabaseTests](../desktop/PageFortyTwo.Tests/WorkspaceDatabaseTests.cs) · `CompaniesAndSemestersSurviveRenamesAndRestart`, `InvalidSelectionsNeverChangeTheActiveProject`, `RestoringACompanyPreservesProjectArchiveDecisions` | Stable IDs, same names across companies, period ownership, archive, explicit reselection and isolation from sample settings. |
 | D5 | [WorkspaceDatabaseTests](../desktop/PageFortyTwo.Tests/WorkspaceDatabaseTests.cs) · `BackupRestoresAnIndependentSnapshotAndNeverOverwrites`, `MissingForeignAndNewerDatabasesAreNeverReset`, `FailedSelectionAndInterruptedSchemaChangeRollBack`, `ARemovedSemesterRequiresReselectionAndBlocksBackup`, `IncompleteSchemaCannotBeRestored` | New-file recovery, missing destinations, write failure, rollback on disconnect, deleted semester and incomplete schema. The interrupted change is simulated. No production migration exists yet. |
+| D6 | [FlaUI workflow](../desktop/PageFortyTwo.Workflow/Program.cs) | The packaged app creates a database via the Windows dialog, switches between identically named projects at two companies, checks accessible semester names, backs up, changes the selection, restores a separate copy and resumes it after process restart. Check that the backup bytes remain unchanged. |
 | P1 | [Reader tests](../tests/test_water.py) · `test_public_demo_matches_the_printed_sample`, `test_missing_is_not_zero` | Page, digest, sample, date, qualifier, printed unit, blank and zero. |
 | P2 | [Reader tests](../tests/test_water.py) · `test_separate_limits_from_measurements`, `test_raised_text_stays_in_reading_order`, `test_unsupported_layout_or_ambiguous_row` | Limits, notes, text order, unexpected sample type, grid and numbering. |
 | P3 | [Reader tests](../tests/test_water.py) · `test_wrong_header_or_scanned_page`, `test_invalid_page_number`, `test_cli_keeps_existing_review` | Header, missing text, page range and protection of an existing draft. |
@@ -45,6 +46,29 @@ Copy this table into an issue or release note. Keep private findings in the [sec
 | Build and environment | Scenario and requirement | Reviewer and date | Observed result | Pass, fail or blocked | Follow-up and retest |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
+
+## Packaged workflow
+
+D6 runs separately from xUnit. Use a Windows desktop with the .NET 10 SDK and an unlocked session. Close sensitive applications before a screen review. Run only a trusted ZIP built from the same checkout. Older versions may open your normal workspace. Do not interact with the automated windows.
+
+From the repository root, follow the [Windows candidate instructions](CONTRIBUTING.md#build-a-windows-candidate), then run the following in PowerShell.
+
+```powershell
+$zip = Get-ChildItem "dist/$(git rev-parse HEAD)" -Filter *.zip -File
+if ($zip.Count -ne 1) { throw 'Expected one Windows candidate.' }
+dotnet run --project desktop/PageFortyTwo.Workflow -c Release -- $zip.FullName
+```
+
+Add `--manual` after the ZIP path for a consultant session. After the automated check finishes, the app opens the restored copy again with **Temporary review** in the title bar. The runner removes the temporary files when the review window closes. Use fictional records only. The native file picker can still access other folders. Never open a working database during this exercise.
+
+| Hands-on check | Expected result |
+| --- | --- |
+| **UAT-03** · Switch from PT Contoh to PT Kedua and back. Choose Pelaksanaan RKL-RPL each time. | PT Kedua has only Semester I 2026. PT Contoh resumes Semester II 2026 and also offers Semester I. The project name stays the same. |
+| **UAT-03** · Rename, archive and restore a project. Try a long company name beside Word. | Other companies keep their own records. After selecting the restored project, the periods remain available. |
+| **UAT-04** · Use **Back up** with a new name, rename a company, then **Restore backup** to another new file. Retry a backup with the same destination. | The recovered copy shows the earlier name. The app refuses to overwrite the existing backup. |
+| **UAT-01** · Follow the [native interface review](#native-interface-review) in both local and sample views. | Keyboard navigation and focus are clear. The semester control announces the year and semester without an internal identifier. |
+
+These exercises cover parts of the [acceptance scenarios](#consultant-acceptance). Record observations in the results table. Leave untested steps pending and real upgrades blocked until a migration exists.
 
 ## Native interface review
 

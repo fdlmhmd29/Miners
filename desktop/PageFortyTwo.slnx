@@ -2,4 +2,5 @@
   <Project Path="PageFortyTwo/PageFortyTwo.csproj" />
   <Project Path="PageFortyTwo.Storage/PageFortyTwo.Storage.csproj" />
   <Project Path="PageFortyTwo.Tests/PageFortyTwo.Tests.csproj" />
+    <Project Path="PageFortyTwo.Workflow/PageFortyTwo.Workflow.csproj" />
 </Solution>
