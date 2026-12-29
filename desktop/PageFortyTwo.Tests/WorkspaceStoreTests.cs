@@ -6,6 +6,26 @@ namespace PageFortyTwo.Tests;
 public class WorkspaceStoreTests
 {
     [Fact]
+    public void VisualPreferencesAreSeparateAndTolerateInvalidSettings()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            var json = Path.Combine(folder.FullName, "sample.json");
+            var store = new WorkspaceStore(json);
+            Assert.Equal(new VisualPreferences(), store.LoadVisuals());
+            var prefs = new VisualPreferences(false, true, true, true, true);
+            store.SaveVisuals(prefs);
+            Assert.Equal(prefs, new WorkspaceStore(json).LoadVisuals());
+            Assert.False(File.Exists(json));
+            Assert.False(File.Exists(store.LocalPathFile));
+            File.WriteAllText(store.VisualFile, "invalid");
+            Assert.Equal(new VisualPreferences(), store.LoadVisuals());
+        }
+        finally { folder.Delete(recursive: true); }
+    }
+
+    [Fact]
     public void ReviewProfileCannotRedirectOrFallBackToUserSettings()
     {
         var id = Guid.NewGuid().ToString("N");

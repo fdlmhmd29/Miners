@@ -4,6 +4,8 @@ Dates use the GitHub publication time in UTC. Both published builds are Windows 
 
 ## Unreleased
 
+- Added [accessibility settings](PROJECT.md#adjust-accessibility) for contrast, larger text, focus outlines and drop-down motion. Fixed navigation back to Documents after opening Settings in a narrow window.
+
 - Fixed the accessible semester name so Windows reads the label without an internal record ID. Added a [packaged workflow check](TESTING.md#packaged-workflow) and a temporary review workspace.
 
 - Added local Windows workspaces with company and project creation, renaming, archiving and restoration. One Pelaksanaan RKL-RPL project remembers its semesters. Backups restore to a new file. Use fictional records only. Choose **View sample** for the existing document demo.

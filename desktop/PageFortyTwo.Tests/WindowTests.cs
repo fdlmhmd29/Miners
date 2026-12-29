@@ -5,6 +5,8 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -241,6 +243,48 @@ public class WindowTests
                 Assert.True(local.OpenPeriod.IsVisible);
                 Capture(window, $"local-{width}");
             }
+            Assert.Equal("Accessibility settings", AccessibleName(window.VisualButton));
+            Click(window.VisualButton);
+            Assert.True(window.VisualSettings.IsVisible);
+            Assert.False(local.IsVisible);
+            Assert.True(window.FollowWindows.IsChecked);
+            Capture(window, "accessibility-350");
+            var toggle = UIElementAutomationPeer.CreatePeerForElement(window.LargerText).GetPattern(PatternInterface.Toggle);
+            Assert.IsAssignableFrom<IToggleProvider>(toggle).Toggle();
+            Assert.Equal(17, window.FontSize);
+            Filter(window.EnhancedFocus);
+            var layer = AdornerLayer.GetAdornerLayer(window.EnhancedFocus);
+            var before = layer.GetAdorners(window.EnhancedFocus)?.Length ?? 0;
+            var focus = new KeyboardFocusChangedEventArgs(Keyboard.PrimaryDevice, 0, null, window.EnhancedFocus)
+                { RoutedEvent = Keyboard.GotKeyboardFocusEvent };
+            window.EnhancedFocus.RaiseEvent(focus);
+            Assert.True(layer.GetAdorners(window.EnhancedFocus)?.Length > 0);
+            window.EnhancedFocus.RaiseEvent(new KeyboardFocusChangedEventArgs(Keyboard.PrimaryDevice, 0, window.EnhancedFocus, null)
+                { RoutedEvent = Keyboard.LostKeyboardFocusEvent });
+            Assert.True((layer.GetAdorners(window.EnhancedFocus)?.Length ?? 0) <= before);
+            if (window.HighContrast.IsEnabled) Filter(window.HighContrast);
+            if (window.ReduceAnimations.IsChecked != true) Filter(window.ReduceAnimations);
+            Assert.True(window.HighContrast.IsChecked);
+            Assert.True(window.FontSize > 14);
+            Assert.True(store.LoadVisuals().EnhancedFocus);
+            Capture(window, "accessibility-large");
+            window.Width = 1160;
+            Capture(window, "accessibility-1160");
+            Click(window.VisualDone);
+            Assert.Equal("Semester I 2026", local.History.Text);
+            Assert.True(local.IsVisible);
+            var popup = Assert.IsType<Popup>(local.Number.Template.FindName("PART_Popup", local.Number));
+            Assert.Equal(PopupAnimation.None, popup.PopupAnimation);
+            Capture(window, "large-local-1160");
+            window.Width = 350;
+            Capture(window, "large-local-350");
+            Click(window.VisualButton);
+            Click(window.ResetVisuals);
+            Assert.Equal(new VisualPreferences(), store.LoadVisuals());
+            Assert.Equal(14, window.FontSize);
+            if (!SystemParameters.HighContrast)
+                Assert.NotSame(Brushes.Black, window.FindResource("Ink"));
+            Click(window.VisualDone);
             Click(local.ArchiveProject);
             Assert.False(local.Scope.IsVisible);
             Filter(local.ArchivedProjects);
@@ -280,12 +324,23 @@ public class WindowTests
             Click(local.SampleButton);
             Assert.DoesNotContain("PT Example", File.ReadAllText(json));
             Assert.False(local.IsVisible);
+            window.Settings.IsChecked = true;
+            Click(window.SampleVisualButton);
+            Filter(window.LargerText);
+            Click(window.VisualDone);
+            Assert.True(window.Preferences.IsVisible);
+            window.Documents.IsChecked = true;
+            window.UpdateLayout();
+            Assert.True(window.Library.IsVisible, "Returning to documents after settings");
+            Capture(window, "large-sample-350");
             Click(window.ExitSample);
             Assert.False(window.Sample.IsVisible);
             Assert.False(window.SearchArea.IsVisible);
             window.Close();
             window = Open();
             local = window.Local;
+            Assert.True(window.LargerText.IsChecked);
+            Assert.Equal(17, window.FontSize);
             Assert.Equal(copy, local.Location.ToolTip);
             Assert.True(local.Scope.IsVisible);
             Assert.Equal("Monitoring", local.ScopeProject.Text);
@@ -309,6 +364,11 @@ public class WindowTests
             Assert.True(window.Local.Status.IsVisible);
             Assert.True(window.Local.Welcome.IsVisible);
             Assert.False(File.Exists(copy));
+            File.Delete(store.VisualFile);
+            Directory.CreateDirectory(store.VisualFile);
+            Click(window.VisualButton);
+            Filter(window.LargerText);
+            Assert.Contains("session only", window.VisualStatus.Text, StringComparison.Ordinal);
         }
         finally
         {
